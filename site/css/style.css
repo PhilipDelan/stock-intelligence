@@ -1170,3 +1170,26 @@ footer span {
 .table-scroll td {
   font-variant-numeric: tabular-nums;
 }
+.assessment-list {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+}
+.assessment-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  margin: 12px 0;
+  background: var(--input);
+}
+.assessment-card .kv {
+  margin: 16px 0;
+}
+.assessment-reason {
+  line-height: 1.65;
+}
+.assessment-limits {
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.6;
+}

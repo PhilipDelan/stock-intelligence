@@ -28,5 +28,11 @@
     "url": "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=medicines-and-healthcare-products-regulatory-agency",
     "language": "en",
     "terms": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  },
+  {
+    "name": "NASA News Releases",
+    "url": "https://www.nasa.gov/news-release/feed/",
+    "language": "en",
+    "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
   }
 ]

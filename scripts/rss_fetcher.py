@@ -1,6 +1,5 @@
 """Bounded RSS/Atom ingestion. Only approved metadata enters the archive."""
 
-import html
 import logging
 import re
 import time
@@ -17,6 +16,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from defusedxml import ElementTree as ET
 
 from .common import digest, instant, stamp, url
+from .relevance import candidates
 
 LOG = logging.getLogger(__name__)
 MAX_BYTES = 2_000_000
@@ -50,6 +50,7 @@ def shingles(value):
 
 class Matcher:
     def __init__(self, stocks):
+        self.stocks = stocks
         self.patterns = []
         for stock in stocks:
             names = [stock["name"], *stock["aliases"]]
@@ -70,6 +71,9 @@ class Matcher:
             for sym, name, ticker in self.patterns
             if name.search(text) or ticker.search(text)
         ]
+
+    def screen(self, title):
+        return candidates(title, self.match(title), self.stocks)
 
 
 def language(text, fallback):
@@ -99,14 +103,24 @@ def local(tag):
     return tag.rsplit("}", 1)[-1]
 
 
-def parse_feed(raw, feed, matcher, now):
+def parse_feed(raw, feed, matcher, now, stats=None):
     if len(raw) > MAX_BYTES:
         raise ValueError("Feed überschreitet Größenlimit")
     root = ET.fromstring(raw, forbid_dtd=True)
     if local(root.tag) not in {"rss", "feed", "RDF"}:
         raise ValueError("Kein RSS- oder Atom-Dokument")
     items = []
+    stats = stats if stats is not None else {}
+    stats.update(seen=0, discarded=0)
     for entry in (node for node in root.iter() if local(node.tag) in {"entry", "item"}):
+        stats["seen"] += 1
+        title = plain(
+            next(("".join(c.itertext()) for c in entry if local(c.tag) == "title"), "")
+        )[:360]
+        screened = matcher.screen(title) if title else {}
+        if not screened:
+            stats["discarded"] += 1
+            continue
         fields = {}
         link = None
         for child in entry:
@@ -114,31 +128,19 @@ def parse_feed(raw, feed, matcher, now):
             if key == "link" and child.get("rel", "alternate") == "alternate":
                 link = child.get("href") or child.text or link
             if key in {
-                "title",
-                "description",
-                "summary",
-                "content",
                 "published",
                 "pubDate",
                 "updated",
                 "date",
             }:
                 fields[key] = "".join(child.itertext())
-        title = plain(fields.get("title", ""))[:360]
         if not title or not link:
+            stats["discarded"] += 1
             continue
         try:
             canonical = url(urljoin(feed["url"], link.strip()))
         except ValueError:
-            continue
-        # Body text lives in memory only. A bounded fingerprint assists syndication matching.
-        snippet = plain(
-            fields.get("description")
-            or fields.get("summary")
-            or fields.get("content", "")
-        )[:1500]
-        symbols = matcher.match(title + " " + snippet)
-        if not symbols:
+            stats["discarded"] += 1
             continue
         pub = published(
             next(
@@ -159,10 +161,11 @@ def parse_feed(raw, feed, matcher, now):
                 "source": feed["name"],
                 "published_at": pub,
                 "fetched_at": stamp(now),
-                "language": language(title + " " + snippet, feed["language"]),
-                "symbols": symbols,
+                "language": language(title, feed["language"]),
+                "symbols": list(screened),
+                "title_only": True,
                 "references": [],
-                "fingerprint": shingles(snippet),
+                "fingerprint": [],
             }
         )
         if len(items) >= 300:
@@ -192,11 +195,13 @@ def fetch(feed, matcher, now, opener=None, sleep=time.sleep):
                 request, timeout=12
             ) as response:
                 raw = response.read(MAX_BYTES + 1)
-            articles = parse_feed(raw, feed, matcher, now)
+            stats = {}
+            articles = parse_feed(raw, feed, matcher, now, stats)
             return articles, {
                 "name": feed["name"],
                 "count": len(articles),
                 "error": None,
+                **stats,
             }
         except Exception as e:
             code = e.code if isinstance(e, HTTPError) else None

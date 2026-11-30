@@ -14,22 +14,25 @@ from .backtesting import backtest
 from .common import ROOT, instant, read, stamp, utcnow, write
 from .market_data import cached_twse, load_prices, update_twse
 from .ranking import rank
-from .rss_fetcher import ingest, priority, scan
+from .rss_fetcher import Matcher, ingest, priority, scan
 from .storage import configuration, initial, load_state, task_id, update_universe
 
 LOG = logging.getLogger(__name__)
 
 
 def queue(state, stocks, settings, now):
-    done = {p["id"] for p in state["predictions"]}
+    done = {p["id"] for p in state["predictions"]} | set(state.get("rejected", []))
     active = {s["symbol"] for s in stocks}
     cutoff = now - timedelta(days=settings["queue_days"])
+    matcher = Matcher(stocks)
     jobs = [
         (article, symbol)
         for article in state["news"]
         if cutoff <= instant(article["published_at"] or article["fetched_at"]) <= now
+        for screened in [matcher.screen(article["title"])]
         for symbol in article["symbols"]
         if symbol in active
+        and symbol in screened
         and task_id(article["id"], symbol) not in done
         and state["failures"].get(task_id(article["id"], symbol), 0) < 3
     ]
@@ -103,7 +106,7 @@ def process(
 ):
     articles = {n["id"]: n for n in state["news"]}
     universe = {s["symbol"]: s for s in stocks}
-    done = {p["id"] for p in state["predictions"]}
+    done = {p["id"] for p in state["predictions"]} | set(state.get("rejected", []))
     usage = state["usage"][ticket["day"]]
     reserved = settings["reservation_tokens"]
     attempted = 0
@@ -132,6 +135,12 @@ def process(
             analysis["potential_pct"] = ai.supported_potential(
                 analysis, article, context
             )
+            if "assessment" in analysis:
+                analysis["assessment"]["return_reason"] = (
+                    "Aus dem Titel und den verfügbaren Preisen ist keine belastbare Gewinn- oder Verlusthöhe ableitbar."
+                    if analysis["potential_pct"] is None
+                    else "Abstand vom gelieferten Schlusskurs zum ausdrücklich genannten Kursziel gleicher Währung. Kein garantierter Gewinn und keine Verlustgrenze; der Zielzeitpunkt ist nicht belegt."
+                )
             prediction = {
                 **analysis,
                 "id": identifier,
@@ -143,7 +152,10 @@ def process(
                 "sector": stock["sector"],
                 "benchmark": stock["benchmark"],
             }
-            state["predictions"].append(prediction)
+            if analysis.get("assessment", {}).get("impact") == "keiner":
+                state.setdefault("rejected", []).append(identifier)
+            else:
+                state["predictions"].append(prediction)
             done.add(identifier)
             usage["tokens"] += tokens - reserved
             state["failures"].pop(identifier, None)
@@ -187,11 +199,18 @@ def snapshot(state, stocks, settings, prices, now, note, key_present):
         "GROQ_API_KEY in GitHub Secrets hinterlegen." if not key_present else ""
     )
     active = {s["symbol"] for s in stocks}
+    rejected = set(state.get("rejected", []))
     return {
         "stocks": [{**s, "active": s["symbol"] in active} for s in state["stocks"]],
         "news": [
-            {k: v for k, v in n.items() if k != "fingerprint"}
+            {
+                **{k: v for k, v in n.items() if k != "fingerprint"},
+                "symbols": [
+                    s for s in n["symbols"] if task_id(n["id"], s) not in rejected
+                ],
+            }
             for n in reversed(state["news"])
+            if any(task_id(n["id"], s) not in rejected for s in n["symbols"])
         ],
         "predictions": state["predictions"],
         "rankings": rank(state["predictions"], state["news"], now, settings),
@@ -215,6 +234,7 @@ def snapshot(state, stocks, settings, prices, now, note, key_present):
             "note": note or default_note,
             "price_error": state["twse"]["error"],
             "quarantined": sum(v >= 3 for v in state["failures"].values()),
+            "rejected_assignments": len(rejected),
         },
     }
 

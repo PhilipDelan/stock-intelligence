@@ -1,0 +1,572 @@
+[
+  {
+    "name": "BBC News: World",
+    "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The Guardian: World",
+    "url": "https://www.theguardian.com/world/rss",
+    "status": "Nicht aktiviert: KI-/Metadatenauswertung erfordert laut Nutzungsbedingungen vorherige Freigabe"
+  },
+  {
+    "name": "Al Jazeera English",
+    "url": "https://www.aljazeera.com/xml/rss/all.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The New York Times: World",
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The Washington Post: World",
+    "url": "https://feeds.washingtonpost.com/rss/world",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The Wall Street Journal: World",
+    "url": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The Economist: The world this week",
+    "url": "https://www.economist.com/the-world-this-week/rss.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Sky News: World",
+    "url": "https://feeds.skynews.com/feeds/rss/world.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "DW (Deutsche Welle)",
+    "url": "https://rss.dw.com/rdf/rss-en-all",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "France 24",
+    "url": "https://www.france24.com/en/rss",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "South China Morning Post",
+    "url": "https://www.scmp.com/rss/91/feed/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The Times of India",
+    "url": "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "ABC News (Australia)",
+    "url": "https://www.abc.net.au/news/feed/45910/rss.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "CBC News",
+    "url": "https://www.cbc.ca/webfeed/rss/rss-topstories",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "NDTV: Top stories",
+    "url": "https://feeds.feedburner.com/ndtvnews-top-stories",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Google News: Top stories",
+    "url": "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Reuters, via Google News",
+    "url": "https://news.google.com/rss/search?q=when:24h+site:reuters.com&ceid=US:en&hl=en-US&gl=US",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The New York Times: Top stories",
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "NPR News",
+    "url": "https://feeds.npr.org/1001/rss.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "ABC News",
+    "url": "https://abcnews.com/abcnews/topstories",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "CBS News",
+    "url": "https://www.cbsnews.com/latest/rss/main",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "NBC News",
+    "url": "https://feeds.nbcnews.com/nbcnews/public/news",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Fox News",
+    "url": "https://moxie.foxnews.com/google-publisher/latest.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "MS NOW (formerly MSNBC)",
+    "url": "https://www.ms.now/feed",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "PBS News Hour",
+    "url": "https://www.pbs.org/newshour/feeds/rss/headlines",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Los Angeles Times",
+    "url": "https://www.latimes.com/index.rss",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Axios",
+    "url": "https://api.axios.com/feed/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "TIME",
+    "url": "https://time.com/feed/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Yahoo News",
+    "url": "https://news.yahoo.com/rss/topstories",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "ProPublica",
+    "url": "https://www.propublica.org/feeds/propublica/main",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The Atlantic",
+    "url": "https://www.theatlantic.com/feed/all/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The New Yorker",
+    "url": "https://www.newyorker.com/feed/everything",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Vox",
+    "url": "https://www.vox.com/rss/index.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "New York Post",
+    "url": "https://nypost.com/feed/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "AP News, via Google News",
+    "url": "https://news.google.com/rss/search?q=when:24h+site:apnews.com&hl=en-US&gl=US&ceid=US:en",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "CNN, via Google News",
+    "url": "https://news.google.com/rss/search?q=when:24h+site:cnn.com+-intitle:sitemap+-site:cnn.com/business/calculators&hl=en-US&gl=US&ceid=US:en",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Politico",
+    "url": "https://rss.politico.com/politics-news.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The Hill",
+    "url": "https://thehill.com/news/feed/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The Washington Post: Politics",
+    "url": "https://feeds.washingtonpost.com/rss/politics",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The New York Times: Politics",
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Fox News: Politics",
+    "url": "https://moxie.foxnews.com/google-publisher/politics.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Drudge Report (inoffizieller Feed)",
+    "url": "https://feedpress.me/drudgereportfeed",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The Nation",
+    "url": "https://www.thenation.com/feed/?post_type=article",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "National Review",
+    "url": "https://www.nationalreview.com/feed/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The Daily Signal",
+    "url": "https://www.dailysignal.com/feed/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Washington Examiner",
+    "url": "https://www.washingtonexaminer.com/feed/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "BBC News: Top stories",
+    "url": "https://feeds.bbci.co.uk/news/rss.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "BBC News: UK",
+    "url": "https://feeds.bbci.co.uk/news/uk/rss.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The Guardian: UK edition",
+    "url": "https://www.theguardian.com/uk/rss",
+    "status": "Nicht aktiviert: KI-/Metadatenauswertung erfordert laut Nutzungsbedingungen vorherige Freigabe"
+  },
+  {
+    "name": "The Independent",
+    "url": "https://www.independent.co.uk/rss",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The Telegraph",
+    "url": "https://www.telegraph.co.uk/rss.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Sky News",
+    "url": "https://feeds.skynews.com/feeds/rss/home.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Daily Mail",
+    "url": "https://www.dailymail.co.uk/articles.rss",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "RTÉ News",
+    "url": "https://www.rte.ie/feeds/rss/?index=/news/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Politico Europe",
+    "url": "https://www.politico.eu/feed/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Euronews",
+    "url": "https://www.euronews.com/rss",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Le Monde in English",
+    "url": "https://www.lemonde.fr/en/rss/une.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Der Spiegel International",
+    "url": "https://www.spiegel.de/international/index.rss",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The Wall Street Journal: Markets",
+    "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "MarketWatch: Top stories",
+    "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "CNBC: Top news",
+    "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Bloomberg: Markets",
+    "url": "https://www.bloomberg.com/feeds/markets/news.rss",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Financial Times",
+    "url": "https://www.ft.com/rss/home/international",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The Economist: Finance and economics",
+    "url": "https://www.economist.com/finance-and-economics/rss.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Fortune",
+    "url": "https://fortune.com/feed/fortune-feeds/?id=3230629",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Business Insider",
+    "url": "https://feeds.businessinsider.com/custom/all",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Yahoo Finance: Economy, via Google News",
+    "url": "https://news.google.com/rss/search?q=when:24h+site:finance.yahoo.com/economy&hl=en-US&gl=US&ceid=US:en",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "BBC News: Business",
+    "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Harvard Business Review",
+    "url": "http://feeds.hbr.org/harvardbusiness",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Fast Company",
+    "url": "https://www.fastcompany.com/latest/rss",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "TechCrunch",
+    "url": "https://techcrunch.com/feed/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The Verge",
+    "url": "https://www.theverge.com/rss/index.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Wired",
+    "url": "https://www.wired.com/feed/rss",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Ars Technica",
+    "url": "https://feeds.arstechnica.com/arstechnica/index",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Engadget",
+    "url": "https://www.engadget.com/rss.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Hacker News",
+    "url": "https://news.ycombinator.com/rss",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Techmeme",
+    "url": "https://www.techmeme.com/feed.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "TechRadar",
+    "url": "https://www.techradar.com/feeds.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Gizmodo",
+    "url": "https://gizmodo.com/feed",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Mashable",
+    "url": "https://mashable.com/feeds/rss/all",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "CNET",
+    "url": "https://www.cnet.com/rss/news/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "MIT Technology Review",
+    "url": "https://www.technologyreview.com/feed/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/feed/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "NASA",
+    "url": "https://www.nasa.gov/news-release/feed/",
+    "status": "Aktiv in feeds.json; amtliche Metadaten mit Quellenangabe"
+  },
+  {
+    "name": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/rss/all.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Scientific American",
+    "url": "https://www.scientificamerican.com/platform/syndication/rss/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Nature",
+    "url": "https://www.nature.com/nature.rss",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Science: News",
+    "url": "https://www.science.org/rss/news_current.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "New Scientist",
+    "url": "https://www.newscientist.com/feed/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Phys.org",
+    "url": "https://phys.org/rss-feed/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Quanta Magazine",
+    "url": "https://www.quantamagazine.org/feed/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The New York Times: Science",
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/Science.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "BBC News: Science and environment",
+    "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "BBC Sport",
+    "url": "https://feeds.bbci.co.uk/sport/rss.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "BBC Sport: Football",
+    "url": "https://feeds.bbci.co.uk/sport/football/rss.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The Guardian: Sport",
+    "url": "https://www.theguardian.com/uk/sport/rss",
+    "status": "Nicht aktiviert: KI-/Metadatenauswertung erfordert laut Nutzungsbedingungen vorherige Freigabe"
+  },
+  {
+    "name": "Sky Sports",
+    "url": "https://www.skysports.com/rss/12040",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "CBS Sports",
+    "url": "https://www.cbssports.com/rss/headlines/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Yahoo Sports",
+    "url": "https://sports.yahoo.com/rss/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "The Athletic",
+    "url": "https://www.nytimes.com/athletic/rss/news/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Sports Illustrated",
+    "url": "https://www.si.com/feed",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "ProFootballTalk",
+    "url": "https://www.nbcsports.com/profootballtalk.rss",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Formula 1",
+    "url": "https://www.formula1.com/en/latest/all.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "ESPNcricinfo",
+    "url": "https://www.cricinfo.com/rss/content/story/feeds/0.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "IGN",
+    "url": "https://www.ign.com/rss/articles/feed",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "GameSpot",
+    "url": "https://www.gamespot.com/feeds/mashup/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Kotaku",
+    "url": "https://kotaku.com/feed",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "PC Gamer",
+    "url": "https://www.pcgamer.com/rss/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Rock Paper Shotgun",
+    "url": "https://www.rockpapershotgun.com/feed",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Eurogamer",
+    "url": "https://www.eurogamer.net/feed",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Game Informer",
+    "url": "https://gameinformer.com/rss.xml",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Nintendo Life",
+    "url": "https://www.nintendolife.com/feeds/latest",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "Xbox Wire",
+    "url": "https://news.xbox.com/en-us/feed/",
+    "status": "Nutzungsprüfung offen"
+  },
+  {
+    "name": "PlayStation Blog",
+    "url": "https://blog.playstation.com/feed/",
+    "status": "Nutzungsprüfung offen"
+  }
+]

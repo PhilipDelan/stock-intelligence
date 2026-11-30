@@ -4,7 +4,7 @@ Stand der Quellenprüfung ist der 30. November 2026. Erreichbarkeit, Rechte und 
 
 ## Nachrichten
 
-Jeder konfigurierte Endpunkt lieferte beim direkten HTTPS-Abruf HTTP 200 und ein lesbares XML-Dokument. Die Anzahl ist eine Momentaufnahme des Feeds. Die Auswahl deckt vor allem Wettbewerbsverfahren, Aufsicht, Arzneimittelentscheidungen und Geldpolitik ab. Wie viele davon ein beobachtetes Unternehmen betreffen, schwankt von Lauf zu Lauf.
+Die ursprünglich fünf Behörden-Endpunkte lieferten beim direkten HTTPS-Abruf HTTP 200 und ein lesbares XML-Dokument. NASA wurde anschließend mit HTTP 200 und zehn RSS-Einträgen geprüft. Die Anzahl ist eine Momentaufnahme des Feeds. Die Auswahl deckt vor allem Wettbewerbsverfahren, Aufsicht, Arzneimittelentscheidungen und Geldpolitik ab. Wie viele davon ein beobachtetes Unternehmen betreffen, schwankt von Lauf zu Lauf.
 
 | Herausgeber | Prüfung | Verwendung und Bedingungen |
 | --- | --- | --- |
@@ -17,6 +17,14 @@ Jeder konfigurierte Endpunkt lieferte beim direkten HTTPS-Abruf HTTP 200 und ein
 Für Inhalte von GOV.UK gilt der Hinweis „Contains public sector information licensed under the Open Government Licence v3.0.“ Die Lizenz nimmt unter anderem persönliche Daten, Behördenlogos und fremde Rechte aus. Die Seite veröffentlicht Quellenmetadaten und eigens erzeugte, gekennzeichnete Einschätzungen. [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
 
 Für die Behörden-Feeds ist kein API-Schlüssel erforderlich. Auf den verlinkten Feed-Seiten ist kein garantiertes kostenloses Mindestkontingent ausgewiesen. Die SEC weist ausdrücklich auf Beschränkungen für automatisierte Abrufe und mögliche Sperren hin. Die Presse-Feeds der FTC und die geprüften EDGAR-Filing-Endpunkte antworteten beim Direktabruf mit HTTP 403 und gehören deshalb nicht zur Startauswahl. [SEC-Zugangsregeln](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data)
+
+## Übernommene Feedvorschläge
+
+Die bereitgestellte Liste mit 114 Feed-Adressen steht vollständig in `config/feed_candidates.json`. Sie ist ein Vorschlagskatalog, keine Liste aktiv abonnierter Quellen. Verfügbarkeit und Rechte der übrigen 113 Quellen sind noch nicht abschließend geprüft. Unter anderem Guardian-Feeds sind nicht aktiviert: Die aktuellen Bedingungen beziehen Metadaten ausdrücklich in die Einschränkungen zur KI-Auswertung ein. Google-News-Suchfeeds werden nicht als Freigabe der darin verlinkten Publisher behandelt. [Guardian-Nutzungsbedingungen, Abschnitt 3](https://www.theguardian.com/help/terms-of-service)
+
+**NASA News Releases** (`https://www.nasa.gov/news-release/feed/`) ist aktiviert. Verarbeitet werden nur amtliche Überschriften und Originalverweise mit Quellenangabe, keine Logos, Fotos oder gekennzeichneten Drittinhalte. Eigene KI-Einschätzungen stehen getrennt und werden nicht als NASA-Aussagen ausgewiesen. NASA weist bei KI-Anwendungen auf Quellenoffenlegung ohne behauptete Zustimmung, Kennzeichnung der KI-Erzeugung und eigene Verantwortung für Modellfehler hin. [NASA-Nutzungshinweise](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+
+Seit der Titelumstellung werden auch bei den bisherigen Quellen keine RSS-Beschreibungen oder Artikeltexte ausgewertet. Alte Inhaltsfingerprints bleiben im unveränderten Archiv nur zur bestehenden Duplikaterkennung erhalten; neue Einträge erzeugen keine Inhaltsfingerprints. Die Seite „Datenstatus“ zeigt pro erfolgreichem Abruf geprüfte Titel, verworfene Titel und verbliebene Kandidaten. Die Zahlen beziehen sich auf höchstens 300 aufgenommene Kandidaten je Feed und sind keine Anzahl bestätigter KI-Analysen.
 
 ## Beobachtete Wertpapiere
 

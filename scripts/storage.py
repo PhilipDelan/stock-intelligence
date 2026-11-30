@@ -50,6 +50,7 @@ NEWS = obj(
         "fingerprint": array({"type": "string", "pattern": "^[0-9a-f]{16}$"}),
     }
 )
+NEWS["properties"]["title_only"] = {"const": True}
 EXTRA = {
     "id": STRING,
     "news_id": ID,
@@ -61,6 +62,11 @@ EXTRA = {
     "model": STRING,
 }
 PREDICTION = obj({**SCHEMA["properties"], **EXTRA})
+PREDICTION["required"].remove(
+    "assessment"
+)  # Keep original archived predictions intact.
+FEED_STATUS = obj({"name": STRING, "count": NAT, "error": MAYBE_TEXT})
+FEED_STATUS["properties"].update(seen=NAT, discarded=NAT)
 REAL = {"type": "number"}
 RESULT = obj(
     {
@@ -140,7 +146,8 @@ STATE = Draft202012Validator(
             },
             "failures": {"type": "object", "additionalProperties": integer(1, 3)},
             "retry_at": MAYBE_TEXT,
-            "feeds": array(obj({"name": STRING, "count": NAT, "error": MAYBE_TEXT})),
+            "feeds": array(FEED_STATUS),
+            "rejected": array(STRING),
             "last_scan": MAYBE_TEXT,
         }
     )
@@ -184,6 +191,7 @@ def initial():
         "stocks": [],
         "news": [],
         "predictions": [],
+        "rejected": [],
         "results": [],
         "usage": {},
         "twse": {"day": None, "history": {}, "error": None},
@@ -197,6 +205,7 @@ def initial():
 def load_state(path):
     state = read(path) if path.exists() else initial()
     state.setdefault("twse", {"day": None, "history": {}, "error": None})
+    state.setdefault("rejected", [])
     STATE.validate(state)
     symbols = unique(state["stocks"], "symbol")
     news = unique(state["news"], "id")
@@ -222,7 +231,19 @@ def load_state(path):
         ):
             raise ValueError("Ungültiger Prognoseverweis")
         instant(p["created_at"])
-        check_analysis({k: v for k, v in p.items() if k not in EXTRA}, p["symbol"])
+        check_analysis(
+            {k: v for k, v in p.items() if k not in EXTRA},
+            p["symbol"],
+            allow_legacy=True,
+        )
+    rejected = state["rejected"]
+    if len(set(rejected)) != len(rejected) or set(rejected) & ids:
+        raise ValueError("Doppelte Analyseentscheidung")
+    valid_jobs = {
+        task_id(n["id"], symbol) for n in state["news"] for symbol in n["symbols"]
+    }
+    if not set(rejected) <= valid_jobs:
+        raise ValueError("Ungültige verworfene Zuordnung")
     outcomes = {(r["id"], r["horizon"]) for r in state["results"]}
     if len(outcomes) != len(state["results"]) or any(
         key not in ids for key, _ in outcomes

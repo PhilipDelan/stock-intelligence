@@ -460,13 +460,31 @@ function newsLine(n, compact = false) {
   if (strongest)
     tags.append(badge("Wichtigkeit " + fmt(strongest.importance, 0)));
   const node = el("article", "news-item", tags, el("h3", "", n.title));
-  if (strongest) node.append(el("p", "", strongest.summary));
+  if (strongest && !strongest.assessment)
+    node.append(el("p", "", strongest.summary));
+  if (predictions.some((p) => p.assessment))
+    node.append(
+      el(
+        "div",
+        "assessment-list",
+        ...predictions.filter((p) => p.assessment).map(assessmentSummary),
+      ),
+    );
   if (!compact) {
     node.append(
       el(
         "div",
         "form-actions",
-        ...n.symbols.map((s) => a(s, stockHref(s), "text-link")),
+        ...n.symbols.map((s) =>
+          a(
+            s +
+              (predictions.some((p) => p.symbol === s)
+                ? ""
+                : " · Bezug wird geprüft"),
+            stockHref(s),
+            "text-link",
+          ),
+        ),
         external("Originalquelle", n.url),
       ),
     );
@@ -494,7 +512,12 @@ function newsLine(n, compact = false) {
           ...predictions.map(analysis),
         ),
       );
-    else node.append(dim("KI-Auswertung ausstehend"));
+    else
+      node.append(
+        dim(
+          "Titel als möglicherweise relevant erkannt · KI-Auswertung ausstehend",
+        ),
+      );
   } else
     node.append(
       el(
@@ -952,6 +975,61 @@ function rankView() {
     ),
   ];
 }
+function assessmentSummary(p) {
+  const a = p.assessment;
+  if (!a)
+    return dim(
+      "Historische Analyse · neue Einschätzungsfelder noch nicht erhoben.",
+    );
+  const probability = (value) =>
+    value == null ? "Nicht einschätzbar" : fmt(value, 0) + " % (KI-Schätzung)";
+  const movement = a.probabilities;
+  const potential = p.potential_pct;
+  return el(
+    "section",
+    "assessment-card",
+    el(
+      "div",
+      "spread",
+      el("div", "chip-row", linkStock(p.symbol), signal(p.direction)),
+      badge(a.action),
+    ),
+    dim(
+      "Subjektive KI-Schätzungen · nicht statistisch kalibriert · Analyse " +
+        stamp(p.created_at),
+    ),
+    kv([
+      ["Betroffenheit · " + a.impact, probability(movement.affected)],
+      [
+        "Möglicher Zeitraum",
+        a.window === "unbekannt" ? "Nicht einschätzbar" : a.window,
+      ],
+      ["Anstieg", probability(movement.rise)],
+      ["Rückgang", probability(movement.fall)],
+      ["Seitwärts / uneindeutig", probability(movement.flat)],
+      [
+        "Gewinn- / Verlustpotenzial",
+        potential == null
+          ? "Nicht bezifferbar"
+          : pct(potential) + " bis zum genannten Kursziel",
+      ],
+    ]),
+    el("p", "assessment-reason", a.brief_reason),
+    el(
+      "details",
+      "assessment-limits",
+      el("summary", "", "Grundlage und Unsicherheit"),
+      el("p", "", a.probability_reason),
+      el("p", "", a.timing_reason),
+      el("p", "", a.return_reason),
+      dim(
+        "Subjektive, nicht statistisch kalibrierte KI-Schätzungen. Das Zeitfenster beginnt bei der Analyse am " +
+          stamp(p.created_at) +
+          ". Die Handlung ist eine Prüfungsidee und berücksichtigt kein persönliches Depot. Ein Kursziel ist keine zugesicherte Rendite und keine Verlustgrenze.",
+      ),
+    ),
+  );
+}
 function analysis(p) {
   const noteList = (title, items) =>
     el(
@@ -978,6 +1056,7 @@ function analysis(p) {
       dim("KI-Analyse · " + stamp(p.created_at)),
     ),
     el("p", "", p.summary),
+    assessmentSummary(p),
     kv([
       [
         "Wichtigkeit",
@@ -1583,6 +1662,10 @@ function statusView() {
             ["Intervall", "15 Minuten · geplanter Workflow"],
             ["Warteschlange", fmt(s.queue, 0)],
             ["Zur Prüfung", fmt(s.quarantined ?? 0, 0)],
+            [
+              "Von KI verworfene Zuordnungen",
+              fmt(s.rejected_assignments ?? 0, 0),
+            ],
           ]),
           s.note ? el("p", "note", s.note) : null,
         ),
@@ -1606,9 +1689,17 @@ function statusView() {
         null,
         s.feeds.length
           ? table(
-              ["Quelle", "Meldungen", "Abrufstatus"],
+              [
+                "Quelle",
+                "Titel geprüft",
+                "Verworfen",
+                "Kandidaten",
+                "Abrufstatus",
+              ],
               s.feeds.map((f) => [
                 f.name,
+                f.seen == null ? "–" : fmt(f.seen, 0),
+                f.discarded == null ? "–" : fmt(f.discarded, 0),
                 fmt(f.count, 0),
                 f.error || "Erfolgreich",
               ]),
@@ -1622,6 +1713,23 @@ function statusView() {
             "Contains public sector information licensed under the Open Government Licence v3.0.",
             "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
           ),
+        ),
+      ),
+      panel(
+        "Titelprüfung und Analyse",
+        "Zuerst wird ausschließlich die RSS-Überschrift geprüft.",
+        null,
+        el(
+          "p",
+          "",
+          "Titel ohne erkennbaren Bezug zu den konfigurierten Aktien oder ETFs werden sofort verworfen. Unternehmensnamen und Branchenereignisse liefern zunächst nur Kandidaten. Die KI prüft den wirtschaftlichen Bezug je Wertpapier und verwirft Fehlzuordnungen. RSS-Beschreibungen und Artikeltexte werden nicht ausgewertet.",
+        ),
+        el(
+          "p",
+          "note",
+          "Die Titelprüfung ist eine Heuristik und kann relevante Meldungen übersehen. Die KI-Abdeckung umfasst " +
+            availableStocks().length +
+            " konfigurierte Wertpapiere. Warteschlange und Tagesbudget bestimmen, wann ein Kandidat analysiert wird.",
         ),
       ),
       panel(

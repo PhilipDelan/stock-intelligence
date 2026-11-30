@@ -76,6 +76,65 @@ export function hasAnalysisFilters(f) {
 export function hasNewsFilters(f) {
   return !!(f.source || f.from || f.to);
 }
+export function validateAssessment(p) {
+  if (p.assessment === undefined) return; // Historical predictions stay unchanged.
+  const a = p.assessment;
+  if (
+    !a ||
+    !a.probabilities ||
+    !["direkt", "indirekt", "unklar", "keiner"].includes(a.impact) ||
+    ![
+      "sofort",
+      "nächster Handelstag",
+      "2–5 Handelstage",
+      "1–4 Wochen",
+      "unbekannt",
+    ].includes(a.window) ||
+    !["Kauf prüfen", "Verkauf prüfen", "Abwarten"].includes(a.action) ||
+    [
+      "brief_reason",
+      "probability_reason",
+      "timing_reason",
+      "return_reason",
+    ].some(
+      (k) => typeof a[k] !== "string" || !a[k].trim() || a[k].length > 420,
+    ) ||
+    ["affected", "rise", "flat", "fall"].some(
+      (k) =>
+        a.probabilities[k] !== null &&
+        (!Number.isInteger(a.probabilities[k]) ||
+          a.probabilities[k] < 0 ||
+          a.probabilities[k] > 100),
+    )
+  )
+    throw Error("Ungültige Einschätzung");
+  const movement = ["rise", "flat", "fall"].map((k) => a.probabilities[k]);
+  if (movement.some((v) => v !== null)) {
+    const expected = { positiv: 0, neutral: 1, negativ: 2 }[p.direction];
+    if (
+      movement.includes(null) ||
+      movement.reduce((s, v) => s + v, 0) !== 100 ||
+      a.window === "unbekannt" ||
+      movement[expected] !== Math.max(...movement)
+    )
+      throw Error("Widersprüchliche Wahrscheinlichkeiten");
+  }
+  if (
+    (a.action === "Kauf prüfen" && p.direction !== "positiv") ||
+    (a.action === "Verkauf prüfen" && p.direction !== "negativ") ||
+    (["unklar", "keiner"].includes(a.impact) && a.action !== "Abwarten")
+  )
+    throw Error("Widersprüchliche Handlungseinschätzung");
+  if (
+    a.impact === "keiner" &&
+    (a.probabilities.affected !== 0 ||
+      movement.some((v) => v !== null) ||
+      a.window !== "unbekannt" ||
+      p.direction !== "neutral" ||
+      p.potential_pct !== null)
+  )
+    throw Error("Prognose ohne Betroffenheit");
+}
 export function validateSnapshot(data) {
   const arrays = ["stocks", "news", "predictions", "rankings"];
   if (
@@ -149,6 +208,7 @@ export function validateSnapshot(data) {
       )
     )
       throw Error("Unvollständige Analyse");
+    validateAssessment(p);
   }
   for (const r of data.rankings) {
     if (

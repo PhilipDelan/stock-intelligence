@@ -1,5 +1,4 @@
 from collections import defaultdict
-from datetime import timedelta
 
 from .ai_analyzer import direction
 from .common import instant

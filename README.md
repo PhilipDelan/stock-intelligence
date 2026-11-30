@@ -9,7 +9,7 @@ KI-Scores sind qualitative Einschätzungen. Jede Analyse enthält Unsicherheiten
 ## Funktionen
 
 - Paralleler RSS-/Atom-Abruf mit drei Versuchen, Zeitlimits und exponentiellen Wartezeiten. Speicherung von Veröffentlichungs- und Abrufzeit, Sprachheuristik, Unternehmenszuordnung und Nachrichtenpriorisierung.
-- Zusammenführung gleicher URLs, ähnlicher Titel und syndizierter Inhalte. Öffentliche Daten enthalten Überschriften, Metadaten, eigene KI-Zusammenfassungen und Quellenlinks. RSS-Volltexte werden nur im Arbeitsspeicher für die Zuordnung verarbeitet.
+- Zusammenführung gleicher URLs und ähnlicher Titel. Öffentliche Daten enthalten Überschriften, Metadaten, eigene KI-Zusammenfassungen und Quellenlinks. RSS-Beschreibungen und Artikeltexte werden weder zur Zuordnung noch zur Analyse ausgewertet.
 - Groq Chat Completions mit `openai/gpt-oss-120b`, striktem JSON-Schema, zusätzlicher serverseitiger Werteprüfung und fester Symbolzuordnung.
 - Budgetreservierung vor jedem Analyselauf, persistente Warteschlange, tägliche Anfrage- und Tokenlimits, begrenzte Wiederholungen und Pausen bei API-Fehlern.
 - Zeitgewichtetes Aktienranking mit acht Sortierungen. Historische Prognosen bleiben einschließlich ursprünglichem Erstellungszeitpunkt und Unternehmenszuordnung erhalten.
@@ -69,13 +69,13 @@ Entfernte Unternehmen verbleiben im historischen Archiv. Ihre Prognosen behalten
 
 `config/feeds.json` enthält `name`, `url`, `language` und `terms`. Neue Quellen nur mit geprüften Weiterverwendungsrechten für die veröffentlichten Metadaten hinzufügen. HTTPS ist erforderlich. Weiterleitungen zu anderen Hosts werden beim Abruf abgewiesen. Die Quellenansicht nennt die jeweils aktiven Feeds.
 
-Die Anfangsauswahl liefert Unternehmens-, Wettbewerbs-, Finanzaufsichts-, Geldpolitik- und Arzneimittelmeldungen. Unternehmensspezifische Zuordnung ist Voraussetzung für eine Analyse. Allgemeine Zinsmeldungen erzeugen deshalb ohne expliziten Unternehmensbezug kein Aktiensignal. Mehr verfügbare Branchenfeeds lassen sich ergänzen.
+Die aktive Auswahl liefert Unternehmens-, Wettbewerbs-, Finanzaufsichts-, Geldpolitik-, Arzneimittel- und NASA-Meldungen. Die 114 vom Betreiber vorgeschlagenen Feeds stehen separat in `config/feed_candidates.json`. Nur Einträge in `config/feeds.json` werden abgerufen. Ein öffentlicher RSS-Link allein bestätigt keine Freigabe zur KI-Auswertung und Weiterveröffentlichung. NASA ist aus der Vorschlagsliste aktiviert; die übrigen Quellen sind noch nicht freigegeben. Siehe [Quellenprüfung](docs/quellen.md).
 
 ### Budget und Betrieb
 
 `config/settings.json` definiert unter anderem die täglichen Anfragen (32), täglichen Tokens (120.000), maximalen Analysen je Lauf (2), Feedparallelität (3), Warteschlangenalter (7 Tage), Rankingfenster (14 Tage), Halbwertszeit (48 Stunden) und Mindeststichprobe (30).
 
-Vor dem KI-Schritt werden je reserviertem Auftrag konservativ 7.700 Tokens im Datenbranch gesichert. Nach erfolgreichem Abschluss wird auf die gemeldete tatsächliche Nutzung korrigiert. Bei einem Prozessabbruch bleibt die Reservierung für diesen UTC-Tag verbraucht. Dadurch kann ein Neustart das Budget nicht nochmals ausgeben. Zwischen KI-Aufrufen liegt eine Minute Abstand. Die Anfrage wird zusätzlich anhand ihrer UTF-8-Größe begrenzt.
+Vor dem KI-Schritt werden je reserviertem Auftrag konservativ 7.900 Tokens im Datenbranch gesichert. Nach erfolgreichem Abschluss wird auf die gemeldete tatsächliche Nutzung korrigiert. Bei einem Prozessabbruch bleibt die Reservierung für diesen UTC-Tag verbraucht. Dadurch kann ein Neustart das Budget nicht nochmals ausgeben. Zwischen KI-Aufrufen liegt eine Minute Abstand. Die Anfrage wird zusätzlich anhand ihrer UTF-8-Größe begrenzt.
 
 Ein HTTP-429-Fehler setzt eine persistente Pause unter Berücksichtigung von `Retry-After`. Netzwerk- und API-Fehler pausieren ebenfalls. Ungültige Modellantworten werden nach drei Versuchen in Quarantäne genommen. Die Anzahl steht im öffentlichen Status. Nach Diagnose können die zugehörigen Einträge im Feld `failures` des Datenarchivs gezielt entfernt werden.
 
@@ -108,6 +108,17 @@ Für Backtests werden zusätzlich **alle vier** Spalten `session,opened_at,adj_o
 
 Das Provider-Protokoll in `scripts/market_data.py` kann um weitere lizenzierte Anbieter erweitert werden. Bestehende CSV-Konfiguration für ein Symbol hat Vorrang vor TWSE.
 
+## Titelprüfung und neue Einzelanalyse
+
+1. Zunächst wird ausschließlich der RSS-Titel normalisiert und geprüft. Beschreibungen, Content-Felder und verlinkte Artikel werden nicht gelesen. Titel ohne erkennbaren Bezug zum konfigurierten Universum werden sofort verworfen und weder archiviert noch an Groq gesendet.
+2. Unternehmensnamen und explizite Ticker liefern direkte Kandidaten. Regeln für Zinsen, Halbleiter, Energiepreise, Banken, Pharma, Automobile und Cloud liefern mögliche Branchenbezüge. Allgemeine Geldpolitik wird Banken und breiten ETFs zugeordnet; einzelne Fondsbestände werden nicht angenommen. Die Heuristik kann relevante Titel übersehen und Fehlzuordnungen liefern.
+3. Die KI prüft jeden Kandidaten separat. `impact=keiner` erzeugt kein Signal, keinen Rankingbeitrag und keinen erneuten Auftrag. Die Entscheidung bleibt über die Auftrags-ID nachvollziehbar. Ausstehende und von der KI bestätigte Zuordnungen sind in der Oberfläche unterscheidbar.
+4. Jede neue Analyse enthält unter `assessment` Betroffenheit, subjektive Wahrscheinlichkeit der Betroffenheit und für Anstieg/Seitwärts/Rückgang, ein mögliches Zeitfenster ab Analysezeit, eine allgemeine Prüfungsidee (Kauf prüfen, Verkauf prüfen, Abwarten) und eine Begründung aus ein bis zwei Sätzen. Es gibt keine automatische Order und keine Berücksichtigung eines persönlichen Depots.
+
+Die Richtungsprozentwerte ergeben gemeinsam 100 oder bleiben gemeinsam `null`. Unbekanntes Zeitfenster erfordert unbekannte Richtungsprozente. Werte müssen zur Signalrichtung und Handlung passen; Scores und Konfidenz werden niemals in Prozentwerte umgerechnet. **Diese Zahlen sind subjektive, nicht statistisch kalibrierte KI-Schätzungen.** Bei fehlender Grundlage wird „Nicht einschätzbar“ angezeigt.
+
+Gewinn-/Verlusthöhe bleibt ohne prüfbaren Ausgangskurs und explizites Kursziel in derselben Währung unbekannt. Das Backend akzeptiert nur den nachgerechneten Abstand zum genannten Ziel, bei höchstens vier Tage altem Kurs und genau einem Kandidaten im Titel. Diese Zahl ist weder erwarteter Gewinn noch maximale Verlusthöhe; der Zielzeitpunkt ist nicht belegt. Externe TradingView-Anzeigen werden nicht ausgelesen. Historische Prognosen erhalten keine nachträglich erfundenen neuen Felder und bleiben unverändert.
+
 ## Bewertungs- und Rankingmethode
 
 Wichtigkeit wird als 0–20 unbedeutend, 21–40 gering, 41–60 relevant, 61–80 wichtig und 81–100 sehr wichtig eingestuft. Der Anstiegsscore wird als 0–20 stark negativ, 21–40 negativ, 41–59 neutral, 60–79 positiv und 80–100 stark positiv angezeigt.
@@ -132,7 +143,7 @@ Nur abgeschlossene Sitzungen mit lückenloser Nummerierung und konsistent berein
 
 Die Tabellen gruppieren nach Kategorie, Branche, Scoreband, Symbol und Horizont. Trefferquoten und 95-%-Wilson-Intervalle erscheinen ab 30 Ergebnissen je Gruppe. Das ist eine Mindestanzeigegrenze. Überlappende Prognosen und gemeinsame Nachrichten können Ergebnisse korrelieren, wodurch das Intervall die Unsicherheit unterschätzen kann. Mittelwert und Median beziehen sich auf die tatsächliche Aktienrendite. Gebühren und Ausführungsslippage werden nicht modelliert.
 
-Benchmarkwerte werden nur bei übereinstimmender Währung sowie exakt gleichen Ein- und Ausstiegszeiten verwendet. Eine fehlende Benchmark wird als fehlend ausgewiesen. Brier Scores und kalibrierte Wahrscheinlichkeiten benötigen eine separat entwickelte und zeitlich getrennt validierte Kalibrierung. Die aktuelle Anwendung veröffentlicht qualitative Scores.
+Benchmarkwerte werden nur bei übereinstimmender Währung sowie exakt gleichen Ein- und Ausstiegszeiten verwendet. Eine fehlende Benchmark wird als fehlend ausgewiesen. Brier Scores und kalibrierte Wahrscheinlichkeiten benötigen eine separat entwickelte und zeitlich getrennt validierte Kalibrierung. Die Anwendung veröffentlicht qualitative Scores sowie ausdrücklich unkalibrierte, subjektive KI-Prozentangaben in den neuen Einzelanalysen; diese werden nicht als empirisch nachgewiesene Wahrscheinlichkeiten oder im Brier Score verwendet.
 
 Das Archiv erhält ausgeschiedene Unternehmen und historische Prognosen, wodurch eine rückwirkende Beschränkung auf heutige Gewinner vermieden wird. Die manuelle Startauswahl enthält trotzdem Auswahlverzerrungen. Fehlende oder fehlerhafte Kalender, Delisting-Erlöse und Kapitalmaßnahmen begrenzen belastbare Auswertungen. TWSE-Tageswerte bleiben deshalb für Backtests gesperrt. Eine universelle Bias-Freiheit kann aus unvollständigen Ausgangsdaten nicht abgeleitet werden.
 

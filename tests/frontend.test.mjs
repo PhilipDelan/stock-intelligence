@@ -9,6 +9,7 @@ import {
   predictionMatches,
   stockMatches,
   validateSnapshot,
+  validateAssessment,
 } from "../site/js/model.js";
 import { regionFor } from "../site/js/charts.js";
 
@@ -22,6 +23,44 @@ const stock = {
   markets: ["DAX"],
   aliases: ["Beispiel AG"],
 };
+test("Neue Einschätzungen trennen fehlende Werte und widersprüchliche Prozentangaben", () => {
+  const p = {
+    direction: "positiv",
+    potential_pct: null,
+    assessment: {
+      impact: "direkt",
+      action: "Kauf prüfen",
+      window: "nächster Handelstag",
+      brief_reason: "Testgrund.",
+      probability_reason: "Subjektiv.",
+      timing_reason: "Unsicher.",
+      return_reason: "Unbekannt.",
+      probabilities: { affected: 80, rise: 60, flat: 25, fall: 15 },
+    },
+  };
+  assert.doesNotThrow(() => validateAssessment(p));
+  assert.doesNotThrow(() => validateAssessment({}));
+  const bad = structuredClone(p);
+  bad.assessment.probabilities.rise = 101;
+  assert.throws(() => validateAssessment(bad));
+  bad.assessment.probabilities = {
+    affected: null,
+    rise: 40,
+    flat: null,
+    fall: 60,
+  };
+  assert.throws(() => validateAssessment(bad));
+  bad.assessment.probabilities = {
+    affected: null,
+    rise: null,
+    flat: null,
+    fall: null,
+  };
+  bad.assessment.window = "unbekannt";
+  assert.doesNotThrow(() => validateAssessment(bad));
+  bad.assessment.action = "Verkauf prüfen";
+  assert.throws(() => validateAssessment(bad));
+});
 test("Suche erkennt ISIN, Alias und Kürzel unabhängig von der Schreibweise", () => {
   for (const query of ["test-isin", "BEISPIEL", "TeST"])
     assert.equal(findStock(stock, query), true);
