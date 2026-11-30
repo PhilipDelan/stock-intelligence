@@ -17,7 +17,7 @@ Die Anwendung ist im lokalen Repository implementiert und für die Veröffentlic
 | Prüfung | Ergebnis |
 | --- | --- |
 | Python-Regressionen | 27 bestanden |
-| JavaScript-Regressionen | 9 bestanden |
+| JavaScript-Regressionen | 10 bestanden |
 | Konfiguration und lokaler Archivstand | gültig |
 | Öffentlicher Snapshot im Frontend-Validator | gültig |
 | JavaScript-Syntax | gültig |
@@ -27,7 +27,7 @@ Die Anwendung ist im lokalen Repository implementiert und für die Veröffentlic
 | Echter Abruf der fünf Feeds | erfolgreich am 30.11.2026 |
 | Echter TWSE-Abruf | erfolgreich, TSMC-Tageskurs mit Quellendatum 27.11.2026 |
 | Groq-API | Schnittstelle mit Mock-Antworten und HTTP 429 geprüft, Live-Authentifizierung offen |
-| Desktop-/Mobil-Browsertest | Browser-Host der Entwicklungsumgebung nicht erreichbar |
+| Browserprüfung der ergänzten Kursanzeige | Desktop-Chrome zeigt echte Werte für zehn geprüfte Aktien, Mobilprüfung offen |
 | GitHub-Workflow und Pages-Veröffentlichung | im Zielkonto ausstehend |
 
 Der mitgelieferte öffentliche Stand enthält fünf echte Nachrichtenmetadatensätze und 25 Unternehmensstammsätze. Es sind keine KI-Analysen oder Backtestergebnisse vorgetäuscht. Bei der ursprünglichen Abfrage war eine Nachricht innerhalb des siebentägigen Analysefensters.
@@ -80,3 +80,5 @@ Geändert wurde README.md. Die übrigen nachstehenden Dateien wurden erstellt.
 - `tests/test_archive.py`
 - `tests/test_pipeline.py`
 - `docs/abschluss.md`
+
+Ergänzt wurde `site/js/quotes.js` für externe Kursanzeigen. Die am 30. November im Browser geprüfte Ergänzung ist in docs/quellen.md dokumentiert.

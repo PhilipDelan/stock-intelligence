@@ -188,3 +188,7 @@ Git-Historie und öffentliche JSON-Dateien wachsen mit der Betriebszeit. Größe
 - `docs/` enthält geprüfte Quellenbedingungen, Dienstlimits und den Abschlussbericht.
 
 Weitere Feeds, Stammdaten und berechtigte Kursanbieter lassen sich über Konfiguration und Provider-Protokoll ergänzen. Eine künftige Kalibrierung benötigt unabhängige zeitliche Trainings-/Testfenster, ausreichende Stichproben und gesonderte Qualitätsprüfung.
+
+### Ergänzte Kursanzeige im Browser
+
+Bei fehlenden importierten Preisen zeigt die Aktienübersicht nun TradingView-Kurswidgets. Dazu ist kein weiterer API-Schlüssel erforderlich. Verzögerungen, Handelsplatz und Währung sind sichtbar. Für einige internationale Titel erscheint eine alternative gettex-Notierung derselben ISIN in EUR. Die Watchlist lädt keine externen Widgets automatisch, einzelne Kurse sind über die Detailansicht erreichbar. Die externen Anzeigewerte werden nicht im Backend gespeichert. Quellenbedingungen und Datenschutz sind in [docs/quellen.md](docs/quellen.md) dokumentiert.

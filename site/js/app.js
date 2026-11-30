@@ -1,3 +1,4 @@
+import { quoteListing, quoteWidget } from "./quotes.js";
 import {
   a,
   badge,
@@ -665,7 +666,7 @@ function quoteInfo(s) {
     label: last ? (stale ? "Veraltet" : "Tagesschluss") : "Kurs fehlt",
   };
 }
-function stockTable(stocks, allowSorting = true) {
+function stockTable(stocks, allowSorting = true, externalQuotes = false) {
   const rows = [...stocks].sort((x, y) => {
     if (stockSort === "name")
       return stockOrder * x.name.localeCompare(y.name, "de");
@@ -723,16 +724,24 @@ function stockTable(stocks, allowSorting = true) {
             q = quoteInfo(s);
           return [
             el("div", "", linkStock(s.symbol), el("span", "ticker", s.symbol)),
-            el(
-              "div",
-              "",
-              q.last ? fmt(q.last.close, 4) + " " + q.price.currency : "–",
-              el("span", "ticker", q.label),
-            ),
+            q.last
+              ? el(
+                  "div",
+                  "",
+                  fmt(q.last.close, 4) + " " + q.price.currency,
+                  el("span", "ticker", q.label),
+                )
+              : externalQuotes && quoteListing(s)
+                ? quoteWidget(s, theme)
+                : a("Kurs ansehen", stockHref(s.symbol), "text-link"),
             el(
               "span",
               q.change > 0 ? "pos" : q.change < 0 ? "neg" : "",
-              pct(q.percent),
+              q.last
+                ? pct(q.percent)
+                : externalQuotes && quoteListing(s)
+                  ? "Im Kurswidget"
+                  : "In der Detailansicht",
             ),
             fmt(r?.importance),
             fmt(r?.score),
@@ -760,8 +769,13 @@ function stockView() {
       "Aktienuniversum",
       stocks.length + " von " + availableStocks().length + " Unternehmen",
       null,
+      el(
+        "p",
+        "note",
+        "Kurse von TradingView · Verzögert bzw. Tagesschluss. Handelsplatz und Währung stehen am Kurs. Im Watchlist-Filter sind Kurse über die Detailansicht erreichbar.",
+      ),
       stocks.length
-        ? stockTable(stocks)
+        ? stockTable(stocks, true, !filters.watch)
         : empty(
             "Keine passenden Aktien",
             "Passe die Filter an, um weitere Unternehmen einzublenden.",
@@ -998,7 +1012,14 @@ function detail(symbol) {
                 day(q.last.date)
             : "Historische Tageskurse",
           null,
-          priceChart(q.price),
+          q.last ? priceChart(q.price) : quoteWidget(stock, theme),
+          !q.last
+            ? el(
+                "p",
+                "note",
+                "Externe Kursanzeige von TradingView. Daten können verzögert sein. Handelsplatz und Währung am Kurs beachten.",
+              )
+            : null,
         ),
         panel(
           "Aktienprofil",
