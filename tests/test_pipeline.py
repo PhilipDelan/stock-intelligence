@@ -488,5 +488,20 @@ class PipelineTests(unittest.TestCase):
         )
 
 
+class EtfTests(unittest.TestCase):
+    def test_etf_catalog_and_legacy_company_records(self):
+        settings, feeds, stocks = configuration()
+        etfs = [stock for stock in stocks if stock.get("instrument_type") == "ETF"]
+        self.assertEqual(len(etfs), 8)
+        self.assertIn("EUNL", [stock["symbol"] for stock in etfs])
+        self.assertEqual(len({stock["isin"] for stock in stocks}), len(stocks))
+        matcher = Matcher(stocks)
+        self.assertIn("EUNL", matcher.match("iShares Core MSCI World UCITS ETF"))
+        self.assertNotIn("EUNL", matcher.match("Apple earnings"))
+        body = strict_json(ai.payload(article(), etfs[0], settings, {}))
+        metadata = strict_json(body["messages"][1]["content"])
+        self.assertEqual(metadata["instrumenttyp"], "ETF")
+
+
 if __name__ == "__main__":
     unittest.main()

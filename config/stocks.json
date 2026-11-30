@@ -441,5 +441,141 @@
     ],
     "timezone": "Europe/Berlin",
     "benchmark": null
+  },
+  {
+    "symbol": "EUNL",
+    "name": "iShares Core MSCI World UCITS ETF USD (Acc)",
+    "isin": "IE00B4L5Y983",
+    "country": "Irland",
+    "exchange": "Xetra",
+    "timezone": "Europe/Berlin",
+    "markets": [
+      "MSCI World"
+    ],
+    "aliases": [
+      "iShares Core MSCI World UCITS ETF"
+    ],
+    "sector": "ETF",
+    "instrument_type": "ETF",
+    "benchmark": null
+  },
+  {
+    "symbol": "SXR8",
+    "name": "iShares Core S&P 500 UCITS ETF USD (Acc)",
+    "isin": "IE00B5BMR087",
+    "country": "Irland",
+    "exchange": "Xetra",
+    "timezone": "Europe/Berlin",
+    "markets": [
+      "S&P 500"
+    ],
+    "aliases": [
+      "iShares Core S&P 500 UCITS ETF"
+    ],
+    "sector": "ETF",
+    "instrument_type": "ETF",
+    "benchmark": null
+  },
+  {
+    "symbol": "VWCE",
+    "name": "Vanguard FTSE All-World UCITS ETF USD Accumulating",
+    "isin": "IE00BK5BQT80",
+    "country": "Irland",
+    "exchange": "Xetra",
+    "timezone": "Europe/Berlin",
+    "markets": [
+      "FTSE All-World"
+    ],
+    "aliases": [
+      "Vanguard FTSE All-World UCITS ETF Accumulating"
+    ],
+    "sector": "ETF",
+    "instrument_type": "ETF",
+    "benchmark": null
+  },
+  {
+    "symbol": "VGWL",
+    "name": "Vanguard FTSE All-World UCITS ETF USD Distributing",
+    "isin": "IE00B3RBWM25",
+    "country": "Irland",
+    "exchange": "Xetra",
+    "timezone": "Europe/Berlin",
+    "markets": [
+      "FTSE All-World"
+    ],
+    "aliases": [
+      "Vanguard FTSE All-World UCITS ETF Distributing"
+    ],
+    "sector": "ETF",
+    "instrument_type": "ETF",
+    "benchmark": null
+  },
+  {
+    "symbol": "IS3N",
+    "name": "iShares Core MSCI EM IMI UCITS ETF USD (Acc)",
+    "isin": "IE00BKM4GZ66",
+    "country": "Irland",
+    "exchange": "Xetra",
+    "timezone": "Europe/Berlin",
+    "markets": [
+      "MSCI Emerging Markets IMI"
+    ],
+    "aliases": [
+      "iShares Core MSCI EM IMI UCITS ETF"
+    ],
+    "sector": "ETF",
+    "instrument_type": "ETF",
+    "benchmark": null
+  },
+  {
+    "symbol": "IUSN",
+    "name": "iShares MSCI World Small Cap UCITS ETF USD (Acc)",
+    "isin": "IE00BF4RFH31",
+    "country": "Irland",
+    "exchange": "Xetra",
+    "timezone": "Europe/Berlin",
+    "markets": [
+      "MSCI World Small Cap"
+    ],
+    "aliases": [
+      "iShares MSCI World Small Cap UCITS ETF"
+    ],
+    "sector": "ETF",
+    "instrument_type": "ETF",
+    "benchmark": null
+  },
+  {
+    "symbol": "SPY",
+    "name": "State Street SPDR S&P 500 ETF Trust",
+    "isin": "US78462F1030",
+    "country": "Vereinigte Staaten",
+    "exchange": "NYSE Arca",
+    "timezone": "America/New_York",
+    "markets": [
+      "S&P 500"
+    ],
+    "aliases": [
+      "SPDR S&P 500 ETF Trust"
+    ],
+    "sector": "ETF",
+    "instrument_type": "ETF",
+    "benchmark": null
+  },
+  {
+    "symbol": "QQQ",
+    "name": "Invesco QQQ Trust Series 1",
+    "isin": "US46090E1038",
+    "country": "Vereinigte Staaten",
+    "exchange": "Nasdaq",
+    "timezone": "America/New_York",
+    "markets": [
+      "Nasdaq 100"
+    ],
+    "aliases": [
+      "Invesco QQQ Trust"
+    ],
+    "sector": "ETF",
+    "instrument_type": "ETF",
+    "benchmark": null
   }
 ]

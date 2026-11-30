@@ -38,6 +38,7 @@ STOCK = obj(
         "benchmark": {"anyOf": [TICKER, {"type": "null"}]},
     }
 )
+STOCK["properties"]["instrument_type"] = {"enum": ["Aktie", "ETF"]}
 FEED = obj(dict.fromkeys(("name", "url", "language", "terms"), STRING))
 NEWS = obj(
     {

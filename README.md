@@ -192,3 +192,9 @@ Weitere Feeds, Stammdaten und berechtigte Kursanbieter lassen sich über Konfigu
 ### Ergänzte Kursanzeige im Browser
 
 Bei fehlenden importierten Preisen zeigt die Aktienübersicht nun TradingView-Kurswidgets. Dazu ist kein weiterer API-Schlüssel erforderlich. Verzögerungen, Handelsplatz und Währung sind sichtbar. Für einige internationale Titel erscheint eine alternative gettex-Notierung derselben ISIN in EUR. Die Watchlist lädt keine externen Widgets automatisch, einzelne Kurse sind über die Detailansicht erreichbar. Die externen Anzeigewerte werden nicht im Backend gespeichert. Quellenbedingungen und Datenschutz sind in [docs/quellen.md](docs/quellen.md) dokumentiert.
+
+### Weltweite Suche, ETFs und laufende Charts
+
+Die Konfiguration enthält jetzt 25 Aktien und acht ETFs. In „Aktien & ETFs“ lassen sie sich nach Wertpapierart filtern und über die bestehende Watchlist speichern. „Märkte entdecken“ öffnet die weltweite Symbolsuche des Datenanbieters. Im Chart oben links auf den Wertpapiernamen klicken, einen Namen oder ein Kürzel suchen und dort Aktien oder ETFs auswählen. Ein bekanntes Börsenkürzel wie `NASDAQ:TSLA` lässt sich auch direkt auf eine Detailseite öffnen.
+
+Jede konfigurierte Detailseite enthält einen großen interaktiven Chart mit automatischer Datenaktualisierung und Intervallauswahl. Je nach Handelsplatz sind Echtzeitwerte, indikative Daten, verzögerte Kurse oder Tagesendwerte verfügbar. Für die deutschen Aktien und Xetra-ETFs werden in Detailcharts geprüfte gettex-Notierungen derselben ISIN in EUR verwendet. Für zusätzliche Wertpapiere außerhalb der Konfiguration stehen Chart und Suche bereit. Serverseitige Nachrichtenanalysen entstehen für das konfigurierte Universum. Weitere Instrumente lassen sich in `config/stocks.json` ergänzen. Das optionale Feld `instrument_type` unterscheidet `Aktie` und `ETF`. Alte Datensätze bleiben kompatibel.

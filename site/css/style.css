@@ -1112,3 +1112,29 @@ footer span {
   color: var(--muted);
   white-space: normal;
 }
+.market-chart {
+  display: block;
+  width: 100%;
+  height: 610px;
+  border: 0;
+}
+.market-chart-wrap {
+  min-width: 0;
+  width: 100%;
+}
+.market-symbol-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.market-symbol-form .field {
+  flex: 1;
+  min-width: 220px;
+}
+@media (max-width: 600px) {
+  .market-chart {
+    height: 480px;
+  }
+}

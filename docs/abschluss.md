@@ -16,8 +16,8 @@ Die Anwendung ist im lokalen Repository implementiert und für die Veröffentlic
 
 | Prüfung | Ergebnis |
 | --- | --- |
-| Python-Regressionen | 27 bestanden |
-| JavaScript-Regressionen | 10 bestanden |
+| Python-Regressionen | 28 bestanden |
+| JavaScript-Regressionen | 12 bestanden |
 | Konfiguration und lokaler Archivstand | gültig |
 | Öffentlicher Snapshot im Frontend-Validator | gültig |
 | JavaScript-Syntax | gültig |
@@ -82,3 +82,9 @@ Geändert wurde README.md. Die übrigen nachstehenden Dateien wurden erstellt.
 - `docs/abschluss.md`
 
 Ergänzt wurde `site/js/quotes.js` für externe Kursanzeigen. Die am 30. November im Browser geprüfte Ergänzung ist in docs/quellen.md dokumentiert.
+
+## Erweiterung um ETFs und Charts
+
+Die Auswahl umfasst jetzt 25 Aktien und acht ETFs. Die weltweite Suche im Chart ist unabhängig von dieser Konfiguration und kann zusätzliche Symbole öffnen. Das Analyseuniversum bleibt ausdrücklich partiell. Jede Detailseite erhält einen interaktiven Chart. Für deutsche Aktien und Xetra-ETFs wurden gettex-Notierungen gleicher ISIN geprüft. Der ETF-Chart wurde in Chrome mit Intradaykerzen und der Anbieteranzeige „One update per second“ beobachtet. Die Symbolsuche lieferte unter dem Filter Funds einen passenden MSCI-World-ETF. Mobilprüfung und eine Zusicherung von Echtzeitdaten für jeden Handelsplatz bleiben offen.
+
+Geändert wurden config/stocks.json, scripts/storage.py, scripts/ai_analyzer.py, site/js/app.js, site/js/model.js, site/js/quotes.js, site/css/style.css, site/index.html, site/data/dashboard.json, tests/test_pipeline.py, tests/frontend.test.mjs, README.md sowie die Quellen- und Abschlussdokumentation.

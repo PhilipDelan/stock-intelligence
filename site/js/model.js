@@ -1,5 +1,6 @@
 export const filterDefaults = {
   search: "",
+  type: "",
   country: "",
   market: "",
   sector: "",
@@ -36,6 +37,7 @@ export function findStock(stock, search) {
 export function stockMatches(stock, f, watch) {
   return (
     findStock(stock, f.search) &&
+    (!f.type || (stock.instrument_type || "Aktie") === f.type) &&
     (!f.country || stock.country === f.country) &&
     (!f.market || stock.markets.includes(f.market)) &&
     (!f.sector || stock.sector === f.sector) &&

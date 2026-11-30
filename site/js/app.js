@@ -1,4 +1,10 @@
-import { quoteListing, quoteWidget } from "./quotes.js";
+import {
+  quoteListing,
+  chartListing,
+  quoteWidget,
+  marketSymbol,
+  marketChart,
+} from "./quotes.js";
 import {
   a,
   badge,
@@ -33,7 +39,8 @@ import {
 
 const nav = [
   ["dashboard", "Dashboard", "dashboard"],
-  ["aktien", "Aktienübersicht", "stocks"],
+  ["aktien", "Aktien & ETFs", "stocks"],
+  ["maerkte", "Märkte entdecken", "globe"],
   ["nachrichten", "Nachrichten", "news"],
   ["ranking", "Ranking", "rank"],
   ["backtesting", "Backtesting", "flask"],
@@ -177,7 +184,8 @@ function filterForm({ settings = false } = {}) {
     input.name = key;
     fields.append(el("label", "field", label, input));
   }
-  field("search", "Unternehmenssuche", "search");
+  field("search", "Wertpapier suchen", "search");
+  field("type", "Wertpapierart", "select", ["Aktie", "ETF"]);
   field(
     "country",
     "Land",
@@ -557,9 +565,9 @@ function dashboard() {
       "bad",
     ),
     metric(
-      "Aktien im Universum",
+      "Wertpapiere im Universum",
       availableStocks().length,
-      "Konfigurierte Unternehmen",
+      "Aktien und ETFs",
       "layers",
       "warm",
     ),
@@ -708,7 +716,8 @@ function stockTable(stocks, allowSorting = true, externalQuotes = false) {
     (part) =>
       table(
         [
-          sortLabel("Unternehmen", "name"),
+          sortLabel("Wertpapier", "name"),
+          "Typ",
           "Kurs",
           "Änderung zum Vorkurs",
           sortLabel("Wichtigkeit", "importance"),
@@ -724,6 +733,7 @@ function stockTable(stocks, allowSorting = true, externalQuotes = false) {
             q = quoteInfo(s);
           return [
             el("div", "", linkStock(s.symbol), el("span", "ticker", s.symbol)),
+            s.instrument_type || "Aktie",
             q.last
               ? el(
                   "div",
@@ -761,13 +771,14 @@ function stockView() {
   const stocks = filteredStocks();
   return [
     heading(
-      "Aktienübersicht",
-      "Unternehmensstammdaten, letzte Tageskurse und aktuelle Bewertungen.",
+      "Aktien & ETFs",
+      "Konfigurierte Wertpapiere mit Kursen, Watchlist und verfügbaren KI-Analysen.",
+      a("Weltweite Wertpapiersuche", "#maerkte", "button"),
     ),
     filterForm(),
     panel(
-      "Aktienuniversum",
-      stocks.length + " von " + availableStocks().length + " Unternehmen",
+      "Analyseuniversum",
+      stocks.length + " von " + availableStocks().length + " Wertpapiere",
       null,
       el(
         "p",
@@ -781,6 +792,58 @@ function stockView() {
             "Passe die Filter an, um weitere Unternehmen einzublenden.",
             "search",
           ),
+    ),
+  ];
+}
+function marketView() {
+  const [, requested] = route();
+  const symbol = marketSymbol(requested) || "NASDAQ:AAPL";
+  const input = el("input");
+  input.name = "symbol";
+  input.value = marketSymbol(requested) || "";
+  input.placeholder = "z. B. NASDAQ:TSLA oder XETR:EUNL";
+  input.required = true;
+  input.maxLength = 51;
+  const submit = el("button", "button primary", "Detailseite öffnen");
+  submit.type = "submit";
+  const form = el(
+    "form",
+    "market-symbol-form",
+    el("label", "field", "Börse und Kürzel", input),
+    submit,
+  );
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const value = marketSymbol(input.value);
+    if (!value) {
+      message("Bitte Börse und Kürzel im Format NASDAQ:TSLA eingeben.");
+      return;
+    }
+    const configured = state.stocks.find(
+      (stock) =>
+        quoteListing(stock)?.[0] === value ||
+        chartListing(stock)?.[0] === value,
+    );
+    location.hash = stockHref(configured?.symbol || value);
+  });
+  return [
+    heading(
+      "Märkte entdecken",
+      "Aktien, ETFs und weitere beim Datenanbieter verfügbare Wertpapiere weltweit suchen.",
+    ),
+    panel(
+      "Weltweite Suche und Chart",
+      "Klicke oben links im Chart auf den Wertpapiernamen. Dort kannst du nach Namen oder Kürzeln suchen und nach Aktien bzw. ETFs filtern.",
+      null,
+      form,
+      marketChart(symbol, theme, true),
+    ),
+    el(
+      "p",
+      "note",
+      "Das Analyseuniversum enthält " +
+        state.stocks.length +
+        " konfigurierte Wertpapiere. Die Suche im Chart umfasst das zusätzliche Angebot von TradingView. Datenverfügbarkeit und Verzögerung hängen vom Handelsplatz ab.",
     ),
   ];
 }
@@ -956,7 +1019,33 @@ function analysis(p) {
   );
 }
 function detail(symbol) {
-  const stock = stockMap.get(symbol);
+  const stock =
+    stockMap.get(symbol) ||
+    state.stocks.find(
+      (candidate) =>
+        quoteListing(candidate)?.[0] === marketSymbol(symbol) ||
+        chartListing(candidate)?.[0] === marketSymbol(symbol),
+    );
+  if (stock) symbol = stock.symbol;
+  if (!stock && marketSymbol(symbol))
+    return [
+      heading(
+        symbol,
+        "Wertpapier außerhalb des konfigurierten Analyseuniversums.",
+      ),
+      panel(
+        "Kurschart",
+        "Zeiträume und Darstellung im Chart auswählen.",
+        null,
+        marketChart(symbol, theme),
+      ),
+      el(
+        "p",
+        "note",
+        "Für dieses Wertpapier ist noch keine automatische Nachrichtenanalyse eingerichtet.",
+      ),
+      a("Weitere Wertpapiere suchen", "#maerkte", "button"),
+    ];
   if (!stock)
     return [
       heading(
@@ -997,36 +1086,31 @@ function detail(symbol) {
     el(
       "div",
       "stack",
+      panel(
+        "Kurschart",
+        "Kursentwicklung mit automatischer Aktualisierung gemäß Börsenfeed.",
+        null,
+        chartListing(stock)
+          ? marketChart(chartListing(stock)[0], theme)
+          : priceChart(q.price),
+        chartListing(stock) ? el("p", "note", chartListing(stock)[1]) : null,
+      ),
       el(
         "div",
         "grid-2",
         panel(
-          "Kursverlauf",
-          q.last
-            ? fmt(q.last.close, 4) +
-                " " +
-                q.price.currency +
-                " · " +
-                q.label +
-                " · " +
-                day(q.last.date)
-            : "Historische Tageskurse",
+          "Kurs und Tagesänderung",
+          quoteListing(stock)?.[1] || "Verfügbare Notierung",
           null,
-          q.last ? priceChart(q.price) : quoteWidget(stock, theme),
-          !q.last
-            ? el(
-                "p",
-                "note",
-                "Externe Kursanzeige von TradingView. Daten können verzögert sein. Handelsplatz und Währung am Kurs beachten.",
-              )
-            : null,
+          quoteWidget(stock, theme),
         ),
         panel(
-          "Aktienprofil",
+          "Wertpapierprofil",
           stock.sector,
           null,
           kv([
             ["ISIN", stock.isin],
+            ["Wertpapierart", stock.instrument_type || "Aktie"],
             [
               "Abdeckung",
               stock.active === false ? "Archiviert" : "Im Aktienuniversum",
@@ -1067,6 +1151,14 @@ function detail(symbol) {
           q.price ? el("p", "note", fullNote, " ", priceSource(q.price)) : null,
         ),
       ),
+      q.last
+        ? panel(
+            "Importierte Tageskurse",
+            "Historische Reihe für Analysen und Backtesting.",
+            null,
+            priceChart(q.price),
+          )
+        : null,
       panel(
         "Aktuelle KI-Bewertung",
         latest ? stamp(latest.created_at) : "Letzte abgeschlossene Analyse",
@@ -1589,6 +1681,7 @@ function stateLabel() {
 const renderViews = {
   dashboard,
   aktien: stockView,
+  maerkte: marketView,
   nachrichten: newsView,
   ranking: rankView,
   backtesting,
@@ -1698,14 +1791,23 @@ function search() {
   if (stocks.length)
     for (const s of stocks)
       results.append(a(s.name + " · " + s.symbol, stockHref(s.symbol), ""));
-  else results.append(el("p", "", "Keine Aktie gefunden."));
+  const qualified = marketSymbol(query);
+  if (qualified)
+    results.append(a("Chart öffnen · " + qualified, stockHref(qualified), ""));
+  results.append(a("Weltweite Aktien- und ETF-Suche öffnen", "#maerkte", ""));
+  if (!stocks.length && !qualified)
+    results.append(
+      el("p", "meta", "Weitere Namen findest du über die Suche im Chart."),
+    );
   results.hidden = false;
 }
 function init() {
   const navEl = byId("nav");
   nav.forEach(([id, label, name], i) => {
-    if (i === 0 || i === 5)
-      navEl.append(el("p", "nav-label", i === 0 ? "Analyse" : "Arbeitsplatz"));
+    if (id === "dashboard" || id === "watchlist")
+      navEl.append(
+        el("p", "nav-label", id === "dashboard" ? "Analyse" : "Arbeitsplatz"),
+      );
     const node = a("", "#" + id, "nav-item");
     node.replaceChildren(icon(name), label);
     navEl.append(node);

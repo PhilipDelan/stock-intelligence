@@ -172,3 +172,42 @@ test("Kurswidgets prüfen die ISIN und kennzeichnen alternative Handelsplätze",
     false,
   );
 });
+
+test("Chartadressen ermöglichen Suche und Intradaydaten ohne fremde Anweisungen", async () => {
+  const { marketSymbol, chartUrl, chartListing } = await import(
+    "../site/js/quotes.js"
+  );
+  assert.equal(marketSymbol(" nasdaq:tsla "), "NASDAQ:TSLA");
+  for (const bad of [
+    "javascript:alert(1)",
+    "NASDAQ:AAPL<script>",
+    "https://evil.org",
+    "AAPL",
+    "",
+    null,
+  ])
+    assert.equal(marketSymbol(bad), null);
+  const url = new URL(chartUrl("NASDAQ:TSLA", "dark", true));
+  assert.equal(url.origin, "https://www.tradingview-widget.com");
+  assert.equal(url.pathname, "/embed-widget/advanced-chart/");
+  const settings = JSON.parse(decodeURIComponent(url.hash.slice(1)));
+  assert.equal(settings.allow_symbol_change, true);
+  assert.equal(settings.interval, "15");
+  assert.equal(chartListing({ isin: "IE00B4L5Y983" })[0], "GETTEX:EUNL");
+  assert.equal(chartListing({ isin: "DE000BASF111" })[0], "GETTEX:BAS");
+});
+
+test("Wertpapierfilter unterscheiden Aktien und ETFs", () => {
+  assert.equal(
+    stockMatches(stock, { ...filterDefaults, type: "ETF" }, new Set()),
+    false,
+  );
+  assert.equal(
+    stockMatches(
+      { ...stock, instrument_type: "ETF" },
+      { ...filterDefaults, type: "ETF" },
+      new Set(),
+    ),
+    true,
+  );
+});
