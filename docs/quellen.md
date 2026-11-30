@@ -1,0 +1,63 @@
+# Datenquellen und Abdeckung
+
+Stand der Quellenprüfung ist der 30. November 2026. Erreichbarkeit, Rechte und Umfang beziehen sich auf die unten genannten Endpunkte und Produkte.
+
+## Nachrichten
+
+Jeder konfigurierte Endpunkt lieferte beim direkten HTTPS-Abruf HTTP 200 und ein lesbares XML-Dokument. Die Anzahl ist eine Momentaufnahme des Feeds. Die Auswahl deckt vor allem Wettbewerbsverfahren, Aufsicht, Arzneimittelentscheidungen und Geldpolitik ab. Wie viele davon ein beobachtetes Unternehmen betreffen, schwankt von Lauf zu Lauf.
+
+| Herausgeber | Prüfung | Verwendung und Bedingungen |
+| --- | --- | --- |
+| Bundeskartellamt | RSS, 30 Einträge, Deutsch | Die Behörde erlaubt die Weitergabe mit Quellenangabe und verlangt inhaltliche Unversehrtheit. Überschrift und Originalquelle kennzeichnen, eigene Analyse getrennt anzeigen. [RSS-Übersicht](https://www.bundeskartellamt.de/DE/Service/RSS/rss_node.html) · [Impressum und Copyright](https://www.bundeskartellamt.de/DE/Service/Impressum/impressum_node.html) |
+| U.S. Securities and Exchange Commission | RSS, 25 Einträge, Englisch | Amtliche SEC-Pressemitteilungen. Die SEC gestattet die Weiterverwendung ihrer Behördeninhalte. Der Scanner liest Überschriften und Verweise. [Newsroom](https://www.sec.gov/newsroom/press-releases) · [Wiederverwendung und automatisierter Zugriff](https://www.sec.gov/about/webmaster-frequently-asked-questions) |
+| Board of Governors of the Federal Reserve System | RSS, 20 Einträge, Englisch | Das Board bezeichnet eigene Informationen grundsätzlich als gemeinfrei und bittet um Quellenangabe. Abweichend gekennzeichnete Drittinhalte, Logos und Fotos sind ausgenommen. [Feeds](https://www.federalreserve.gov/feeds/feeds.htm) · [Copyright-Hinweise](https://www.federalreserve.gov/disclaimer.htm) |
+| Competition and Markets Authority (CMA) | Atom, 20 Einträge, Englisch | Wettbewerbs- und Fusionsmeldungen der britischen Behörde. Die Veröffentlichung nennt die Behörde und verlinkt die Meldung. [Nachrichten](https://www.gov.uk/search/news-and-communications?organisations%5B%5D=competition-and-markets-authority) · [Lizenz](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) |
+| Medicines and Healthcare products Regulatory Agency (MHRA) | Atom, 20 Einträge, Englisch | Britische Meldungen zu Zulassungen und Arzneimittelsicherheit. Die Veröffentlichung nennt die Behörde und verlinkt die Meldung. [Nachrichten](https://www.gov.uk/search/news-and-communications?organisations%5B%5D=medicines-and-healthcare-products-regulatory-agency) · [Lizenz](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) |
+
+Für Inhalte von GOV.UK gilt der Hinweis „Contains public sector information licensed under the Open Government Licence v3.0.“ Die Lizenz nimmt unter anderem persönliche Daten, Behördenlogos und fremde Rechte aus. Die Seite veröffentlicht Quellenmetadaten und eigens erzeugte, gekennzeichnete Einschätzungen. [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+
+Für die Behörden-Feeds ist kein API-Schlüssel erforderlich. Auf den verlinkten Feed-Seiten ist kein garantiertes kostenloses Mindestkontingent ausgewiesen. Die SEC weist ausdrücklich auf Beschränkungen für automatisierte Abrufe und mögliche Sperren hin. Die Presse-Feeds der FTC und die geprüften EDGAR-Filing-Endpunkte antworteten beim Direktabruf mit HTTP 403 und gehören deshalb nicht zur Startauswahl. [SEC-Zugangsregeln](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data)
+
+## Beobachtete Wertpapiere
+
+Die Startliste umfasst **25 einzelne Aktien**. Die folgenden Anzahlen beziehen sich auf die in der Konfiguration erfassten Notierungen. Ein Unternehmen kann in mehreren Zeilen zählen. HSBC ist mit seiner Londoner Notierung erfasst. Die Kategorien berücksichtigen keine zusätzlichen ausländischen Zweitnotierungen.
+
+| Markt oder Index | Erfasste Aktien | Beispiele und Prüfstelle |
+| --- | ---: | --- |
+| S&P 500 | 8 | Apple, JPMorgan Chase, Pfizer. [S&P Dow Jones Indices](https://www.spglobal.com/spdji/en/indices/equity/sp-500/) |
+| Nasdaq 100 | 6 | Microsoft, NVIDIA, Alphabet A. [Nasdaq](https://www.nasdaq.com/docs/global-indexes/NDX) |
+| Dow Jones Industrial Average | 5 | Apple, Amazon, JPMorgan Chase. [S&P Dow Jones Indices](https://www.spglobal.com/spdji/en/indices/equity/dow-jones-industrial-average/) |
+| DAX | 3 | BASF, SAP, Siemens. [BASF-Aktieninformationen](https://www.basf.com/global/de/investors/share-and-adrs/share-overview) · [Wikidata zu SAP](https://www.wikidata.org/wiki/Q552581) |
+| MDAX | 1 | Ströer. [Indexanpassung September 2026](https://live.deutsche-boerse.com/nachrichten/auswahlindizes-stroeer-steigt-in-den-mdax-auf) |
+| SDAX | 1 | Hugo Boss. [Indexanpassung September 2026](https://live.deutsche-boerse.com/nachrichten/auswahlindizes-stroeer-steigt-in-den-mdax-auf) |
+| EURO STOXX 50 | 5 | SAP, Siemens, BASF, Schneider Electric, TotalEnergies. [STOXX](https://stoxx.com/index/sx5e/?components=true) |
+| FTSE 100 | 2 | Shell und HSBC. [London Stock Exchange](https://www.londonstockexchange.com/en/indices/ftse-100/constituents) |
+| CAC 40 | 2 | Schneider Electric und TotalEnergies. [Euronext](https://live.euronext.com/en/product/indices/FR0003500008-XPAR) |
+| SMI | 3 | Nestlé, Novartis, Givaudan. [SIX](https://www.six-group.com/de/market-data/indices/switzerland/equity/smi.html) |
+| Nikkei 225 | 2 | Toyota und Sony. [Nikkei Indexes](https://indexes.nikkei.co.jp/en/nkave/index/component) |
+| Hang Seng | 2 | Tencent und Alibaba. [Hang Seng Indexes](https://www.hsi.com.hk/en-hk/indexes/all-indexes/index-details/?seriesCode=hsi) |
+| Taiwan | 1 | TSMC, Stammaktie 2330 an der Taiwan Stock Exchange. [TSMC Investor Relations](https://investor.tsmc.com/english/faq) |
+
+Die Liste wurde redaktionell zusammengestellt. Einzelne Stammdaten und zeitbezogene Indexzuordnungen wurden über die offenen strukturierten Angaben in Wikidata abgeglichen. 24 der 25 ISINs ließen sich zum Prüfzeitpunkt direkt über Eigenschaft P946 zuordnen. Für Shell bestätigt der Emittent die Londoner Stammaktie. Die Links der Indexanbieter dienen dem Faktenabgleich. Es werden keine proprietären Bestandsdateien, Indexgewichte oder Indexstände ausgeliefert. Änderungen durch Indexreviews müssen in der Konfiguration nachgeführt werden. [Wikidata-Lizenz CC0](https://www.wikidata.org/wiki/Wikidata:Licensing) · [ISIN-Eigenschaft](https://www.wikidata.org/wiki/Property:P946) · [Shell an der London Stock Exchange](https://www.londonstockexchange.com/en/quote/equity/SHEL/company-page)
+
+## Schlusskurse der Taiwan Stock Exchange
+
+Der offizielle Datensatz **Daily Trading Information of Listed Stocks** erscheint einmal täglich und ist kostenlos. Herausgeber sind die Taiwan Stock Exchange und das Securities and Futures Bureau der Financial Supervisory Commission, Taiwan. Die Open Government Data License v1.0 erlaubt das Veröffentlichen, Verarbeiten und Weitergeben unter Quellenangabe. Die Lizenz bezieht sich auf diesen Datensatz. Für die Aktien anderer Börsen und für zusätzliche Produkte gelten eigene Bedingungen. [Datensatz 11549](https://data.gov.tw/en/datasets/11549) · [Open Government Data License v1.0](https://data.gov.tw/en/license)
+
+Der öffentliche Endpunkt lässt sich ohne API-Schlüssel abrufen. Die Prüfung ergab HTTP 200 mit 1.395 Zeilen, darunter der TSMC-Stammaktie mit Code 2330. Die Börse veröffentlicht Tageswerte in TWD. Der Abrufzeitpunkt und der letzte verfügbare Handelstag können auseinanderliegen. Eine verbindliche Verfügbarkeitsgarantie oder ein garantiertes Abrufkontingent ist auf der Datensatzseite nicht ausgewiesen. [OpenAPI-Spezifikation](https://openapi.twse.com.tw/v1/swagger.json) · [Tagesdaten als JSON](https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL)
+
+| Feld | Bedeutung |
+| --- | --- |
+| `Date` | Handelstag im Republik-Kalender. `1151127` ergibt nach Addition von 1911 zum Jahr den 27. November 2026. Keine Uhrzeit im Datensatz. |
+| `Code`, `Name` | Lokales Wertpapierkürzel und chinesischer Name. Für die Zuordnung die Kombination aus Börse und Kürzel verwenden. |
+| `OpeningPrice`, `HighestPrice`, `LowestPrice`, `ClosingPrice` | Eröffnung, Hoch, Tief und Schlusskurs, als Zeichenketten. Fehlende oder nicht numerische Kurse ergeben eine Datenlücke. |
+| `Change` | Vom Anbieter angegebene absolute Kursänderung. Kapitalmaßnahmen können den Referenzpreis beeinflussen. |
+| `TradeVolume`, `TradeValue`, `Transaction` | Gehandelte Stückzahl, Umsatz in TWD und Anzahl der Transaktionen. |
+
+Der Endpunkt liefert einen einzelnen Tagesstand. Eine Kursreihe wächst durch das Archivieren tatsächlicher Tagesstände. Sie enthält weder ein Kennzeichen für bereinigte Kurse noch eine Historie von Splits oder Dividenden. Für renditebasierte Backtests mit Kapitalmaßnahmen sind entsprechend geprüfte Reihen erforderlich.
+
+## Weitere Kursdaten
+
+Für weitere Börsen unterstützt das Projekt den Import eigener, zur Weiterveröffentlichung freigegebener Daten. Vor dem Einchecken eines CSV-Imports müssen die Rechte das öffentliche Bereitstellen der Preise im Repository und als herunterladbares JSON erlauben. Eine rein persönliche Zugangslizenz reicht für diese Nutzung nicht aus.
+
+Twelve Data nennt im kostenlosen Basic-Tarif 8 API-Credits pro Minute und 800 pro Tag. Öffentliche Verbreitung von Schlusskursen erfordert nach den Anbieterangaben gesonderte Rechte. Alpha Vantage nennt regulär 25 kostenlose Abrufe pro Tag und zusätzliche Möglichkeiten für verifizierte Projekte. Ein solcher Zugang begründet für sich keine allgemeine Weitergabelizenz für Börsendaten. [Twelve Data Preise](https://twelvedata.com/pricing) · [Twelve Data EOD-Rechte](https://support.twelvedata.com/en/articles/12682324-end-of-day-eod-pricing-market-data) · [Alpha Vantage Support](https://www.alphavantage.co/support/) · [Marktdatenbedingungen](https://www.alphavantage.co/realtime_data_policy/)

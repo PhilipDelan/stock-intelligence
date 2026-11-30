@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#101822" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta
+      name="description"
+      content="Internationale Aktiennachrichten, qualitative KI-Signale und die historische Qualität ihrer Prognosen."
+    />
+    <title>Dashboard · Stock Intelligence</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2370e2bd'/%3E%3Cpath d='M7 22v-6m8 6V11m8 11V6' stroke='%23101921' stroke-width='4'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Zum Inhalt</a>
+    <div id="workspace">
+      <aside id="sidebar" aria-label="Seitennavigation">
+        <a
+          href="#dashboard"
+          class="brand"
+          aria-label="Stock Intelligence – Dashboard"
+        >
+          <span class="brand-mark" aria-hidden="true"
+            ><i></i><i></i><i></i
+          ></span>
+          <span>Stock<br /><strong>Intelligence</strong></span>
+        </a>
+        <nav id="nav" aria-label="Hauptnavigation"></nav>
+        <div class="side-foot" id="side-status"></div>
+      </aside>
+      <div class="page-shell">
+        <header class="topbar">
+          <button
+            type="button"
+            class="icon-button menu-button"
+            id="menu"
+            aria-label="Navigation öffnen"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          ></button>
+          <div id="breadcrumb"></div>
+          <div class="top-actions">
+            <form id="global-search" role="search" autocomplete="off">
+              <label for="search">Aktie suchen</label>
+              <input
+                id="search"
+                type="search"
+                placeholder="Aktie suchen …"
+                maxlength="100"
+                aria-controls="search-results"
+              />
+              <kbd aria-hidden="true">/</kbd>
+              <div id="search-results" hidden></div>
+            </form>
+            <button type="button" class="icon-button" id="theme"></button>
+          </div>
+        </header>
+        <main id="main" tabindex="-1">
+          <p class="loading">Marktdaten werden geladen …</p>
+        </main>
+        <footer>
+          Stock Intelligence
+          <span
+            >KI-Einschätzungen sind qualitativ. Die Analysen dienen der
+            Information und sind keine Anlageberatung.</span
+          >
+        </footer>
+      </div>
+    </div>
+    <div id="feedback" role="status" aria-live="polite"></div>
+    <noscript>Bitte aktiviere JavaScript, um das Dashboard zu nutzen.</noscript>
+  </body>
+</html>

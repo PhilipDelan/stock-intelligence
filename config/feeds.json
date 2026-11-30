@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Bundeskartellamt",
+    "url": "https://www.bundeskartellamt.de/DE/Service/RSS/_documents/rssnewsfeed.xml",
+    "language": "de",
+    "terms": "https://www.bundeskartellamt.de/DE/Service/Impressum/impressum_node.html"
+  },
+  {
+    "name": "U.S. Securities and Exchange Commission",
+    "url": "https://www.sec.gov/news/pressreleases.rss",
+    "language": "en",
+    "terms": "https://www.sec.gov/about/webmaster-frequently-asked-questions"
+  },
+  {
+    "name": "Board of Governors of the Federal Reserve System",
+    "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+    "language": "en",
+    "terms": "https://www.federalreserve.gov/disclaimer.htm"
+  },
+  {
+    "name": "Competition and Markets Authority",
+    "url": "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=competition-and-markets-authority",
+    "language": "en",
+    "terms": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  },
+  {
+    "name": "Medicines and Healthcare products Regulatory Agency",
+    "url": "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=medicines-and-healthcare-products-regulatory-agency",
+    "language": "en",
+    "terms": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  }
+]

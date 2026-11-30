@@ -1,0 +1,445 @@
+[
+  {
+    "symbol": "AAPL",
+    "name": "Apple Inc.",
+    "isin": "US0378331005",
+    "aliases": [
+      "Apple",
+      "Apple Computer"
+    ],
+    "sector": "Technologie",
+    "exchange": "Nasdaq",
+    "country": "Vereinigte Staaten",
+    "markets": [
+      "S&P 500",
+      "Nasdaq 100",
+      "Dow Jones"
+    ],
+    "timezone": "America/New_York",
+    "benchmark": null
+  },
+  {
+    "symbol": "MSFT",
+    "name": "Microsoft Corporation",
+    "isin": "US5949181045",
+    "aliases": [
+      "Microsoft"
+    ],
+    "sector": "Software",
+    "exchange": "Nasdaq",
+    "country": "Vereinigte Staaten",
+    "markets": [
+      "S&P 500",
+      "Nasdaq 100",
+      "Dow Jones"
+    ],
+    "timezone": "America/New_York",
+    "benchmark": null
+  },
+  {
+    "symbol": "NVDA",
+    "name": "NVIDIA Corporation",
+    "isin": "US67066G1040",
+    "aliases": [
+      "Nvidia"
+    ],
+    "sector": "Halbleiter",
+    "exchange": "Nasdaq",
+    "country": "Vereinigte Staaten",
+    "markets": [
+      "S&P 500",
+      "Nasdaq 100",
+      "Dow Jones"
+    ],
+    "timezone": "America/New_York",
+    "benchmark": null
+  },
+  {
+    "symbol": "AMZN",
+    "name": "Amazon.com, Inc.",
+    "isin": "US0231351067",
+    "aliases": [
+      "Amazon",
+      "Amazon.com",
+      "Amazon Web Services"
+    ],
+    "sector": "Einzelhandel",
+    "exchange": "Nasdaq",
+    "country": "Vereinigte Staaten",
+    "markets": [
+      "S&P 500",
+      "Nasdaq 100",
+      "Dow Jones"
+    ],
+    "timezone": "America/New_York",
+    "benchmark": null
+  },
+  {
+    "symbol": "GOOGL",
+    "name": "Alphabet Inc. (Class A)",
+    "isin": "US02079K3059",
+    "aliases": [
+      "Alphabet Inc",
+      "Alphabet",
+      "Google"
+    ],
+    "sector": "Internetdienste",
+    "exchange": "Nasdaq",
+    "country": "Vereinigte Staaten",
+    "markets": [
+      "S&P 500",
+      "Nasdaq 100"
+    ],
+    "timezone": "America/New_York",
+    "benchmark": null
+  },
+  {
+    "symbol": "META",
+    "name": "Meta Platforms, Inc.",
+    "isin": "US30303M1027",
+    "aliases": [
+      "Meta Platforms",
+      "Facebook",
+      "Instagram",
+      "WhatsApp"
+    ],
+    "sector": "Internetdienste",
+    "exchange": "Nasdaq",
+    "country": "Vereinigte Staaten",
+    "markets": [
+      "S&P 500",
+      "Nasdaq 100"
+    ],
+    "timezone": "America/New_York",
+    "benchmark": null
+  },
+  {
+    "symbol": "JPM",
+    "name": "JPMorgan Chase & Co.",
+    "isin": "US46625H1005",
+    "aliases": [
+      "JPMorgan",
+      "J.P. Morgan",
+      "JP Morgan",
+      "Chase Bank"
+    ],
+    "sector": "Banken",
+    "exchange": "New York Stock Exchange",
+    "country": "Vereinigte Staaten",
+    "markets": [
+      "S&P 500",
+      "Dow Jones"
+    ],
+    "timezone": "America/New_York",
+    "benchmark": null
+  },
+  {
+    "symbol": "PFE",
+    "name": "Pfizer Inc.",
+    "isin": "US7170811035",
+    "aliases": [
+      "Pfizer"
+    ],
+    "sector": "Pharma",
+    "exchange": "New York Stock Exchange",
+    "country": "Vereinigte Staaten",
+    "markets": [
+      "S&P 500"
+    ],
+    "timezone": "America/New_York",
+    "benchmark": null
+  },
+  {
+    "symbol": "SAP",
+    "name": "SAP SE",
+    "isin": "DE0007164600",
+    "aliases": [
+      "SAP"
+    ],
+    "sector": "Software",
+    "exchange": "Xetra",
+    "country": "Deutschland",
+    "markets": [
+      "DAX",
+      "EURO STOXX 50"
+    ],
+    "timezone": "Europe/Berlin",
+    "benchmark": null
+  },
+  {
+    "symbol": "SIE",
+    "name": "Siemens AG",
+    "isin": "DE0007236101",
+    "aliases": [
+      "Siemens AG",
+      "Siemens Aktiengesellschaft"
+    ],
+    "sector": "Industrie",
+    "exchange": "Xetra",
+    "country": "Deutschland",
+    "markets": [
+      "DAX",
+      "EURO STOXX 50"
+    ],
+    "timezone": "Europe/Berlin",
+    "benchmark": null
+  },
+  {
+    "symbol": "SAX",
+    "name": "Ströer SE & Co. KGaA",
+    "isin": "DE0007493991",
+    "aliases": [
+      "Ströer",
+      "Stroeer",
+      "Ströer Media"
+    ],
+    "sector": "Medien",
+    "exchange": "Xetra",
+    "country": "Deutschland",
+    "markets": [
+      "MDAX"
+    ],
+    "timezone": "Europe/Berlin",
+    "benchmark": null
+  },
+  {
+    "symbol": "BOSS",
+    "name": "HUGO BOSS AG",
+    "isin": "DE000A1PHFF7",
+    "aliases": [
+      "Hugo Boss"
+    ],
+    "sector": "Bekleidung",
+    "exchange": "Xetra",
+    "country": "Deutschland",
+    "markets": [
+      "SDAX"
+    ],
+    "timezone": "Europe/Berlin",
+    "benchmark": null
+  },
+  {
+    "symbol": "SU",
+    "name": "Schneider Electric SE",
+    "isin": "FR0000121972",
+    "aliases": [
+      "Schneider Electric"
+    ],
+    "sector": "Industrie",
+    "exchange": "Euronext Paris",
+    "country": "Frankreich",
+    "markets": [
+      "CAC 40",
+      "EURO STOXX 50"
+    ],
+    "timezone": "Europe/Paris",
+    "benchmark": null
+  },
+  {
+    "symbol": "TTE",
+    "name": "TotalEnergies SE",
+    "isin": "FR0000120271",
+    "aliases": [
+      "TotalEnergies",
+      "Total Energies"
+    ],
+    "sector": "Energie",
+    "exchange": "Euronext Paris",
+    "country": "Frankreich",
+    "markets": [
+      "CAC 40",
+      "EURO STOXX 50"
+    ],
+    "timezone": "Europe/Paris",
+    "benchmark": null
+  },
+  {
+    "symbol": "SHEL",
+    "name": "Shell plc",
+    "isin": "GB00BP6MXD84",
+    "aliases": [
+      "Shell plc",
+      "Royal Dutch Shell",
+      "Shell UK"
+    ],
+    "sector": "Energie",
+    "exchange": "London Stock Exchange",
+    "country": "Vereinigtes Königreich",
+    "markets": [
+      "FTSE 100"
+    ],
+    "timezone": "Europe/London",
+    "benchmark": null
+  },
+  {
+    "symbol": "HSBA",
+    "name": "HSBC Holdings plc",
+    "isin": "GB0005405286",
+    "aliases": [
+      "HSBC",
+      "Hongkong and Shanghai Banking Corporation"
+    ],
+    "sector": "Banken",
+    "exchange": "London Stock Exchange",
+    "country": "Vereinigtes Königreich",
+    "markets": [
+      "FTSE 100"
+    ],
+    "timezone": "Europe/London",
+    "benchmark": null
+  },
+  {
+    "symbol": "NESN",
+    "name": "Nestlé S.A.",
+    "isin": "CH0038863350",
+    "aliases": [
+      "Nestlé",
+      "Nestle"
+    ],
+    "sector": "Lebensmittel",
+    "exchange": "SIX Swiss Exchange",
+    "country": "Schweiz",
+    "markets": [
+      "SMI"
+    ],
+    "timezone": "Europe/Zurich",
+    "benchmark": null
+  },
+  {
+    "symbol": "NOVN",
+    "name": "Novartis AG",
+    "isin": "CH0012005267",
+    "aliases": [
+      "Novartis"
+    ],
+    "sector": "Pharma",
+    "exchange": "SIX Swiss Exchange",
+    "country": "Schweiz",
+    "markets": [
+      "SMI"
+    ],
+    "timezone": "Europe/Zurich",
+    "benchmark": null
+  },
+  {
+    "symbol": "7203",
+    "name": "Toyota Motor Corporation",
+    "isin": "JP3633400001",
+    "aliases": [
+      "Toyota",
+      "Toyota Motor"
+    ],
+    "sector": "Automobil",
+    "exchange": "Tokyo Stock Exchange",
+    "country": "Japan",
+    "markets": [
+      "Nikkei 225"
+    ],
+    "timezone": "Asia/Tokyo",
+    "benchmark": null
+  },
+  {
+    "symbol": "6758",
+    "name": "Sony Group Corporation",
+    "isin": "JP3435000009",
+    "aliases": [
+      "Sony",
+      "Sony Group"
+    ],
+    "sector": "Technologie",
+    "exchange": "Tokyo Stock Exchange",
+    "country": "Japan",
+    "markets": [
+      "Nikkei 225"
+    ],
+    "timezone": "Asia/Tokyo",
+    "benchmark": null
+  },
+  {
+    "symbol": "0700",
+    "name": "Tencent Holdings Limited",
+    "isin": "KYG875721634",
+    "aliases": [
+      "Tencent",
+      "腾讯",
+      "騰訊"
+    ],
+    "sector": "Internetdienste",
+    "exchange": "Hong Kong Stock Exchange",
+    "country": "China",
+    "markets": [
+      "Hang Seng"
+    ],
+    "timezone": "Asia/Hong_Kong",
+    "benchmark": null
+  },
+  {
+    "symbol": "9988",
+    "name": "Alibaba Group Holding Limited",
+    "isin": "KYG017191142",
+    "aliases": [
+      "Alibaba",
+      "Alibaba Group",
+      "阿里巴巴"
+    ],
+    "sector": "Einzelhandel",
+    "exchange": "Hong Kong Stock Exchange",
+    "country": "China",
+    "markets": [
+      "Hang Seng"
+    ],
+    "timezone": "Asia/Hong_Kong",
+    "benchmark": null
+  },
+  {
+    "symbol": "2330",
+    "name": "Taiwan Semiconductor Manufacturing Company",
+    "isin": "TW0002330008",
+    "aliases": [
+      "TSMC",
+      "Taiwan Semiconductor",
+      "台積電"
+    ],
+    "sector": "Halbleiter",
+    "exchange": "Taiwan Stock Exchange",
+    "country": "Taiwan",
+    "markets": [
+      "Taiwan"
+    ],
+    "timezone": "Asia/Taipei",
+    "benchmark": null
+  },
+  {
+    "symbol": "GIVN",
+    "name": "Givaudan SA",
+    "isin": "CH0010645932",
+    "aliases": [
+      "Givaudan"
+    ],
+    "sector": "Chemie",
+    "exchange": "SIX Swiss Exchange",
+    "country": "Schweiz",
+    "markets": [
+      "SMI"
+    ],
+    "timezone": "Europe/Zurich",
+    "benchmark": null
+  },
+  {
+    "symbol": "BAS",
+    "name": "BASF SE",
+    "isin": "DE000BASF111",
+    "aliases": [
+      "BASF"
+    ],
+    "sector": "Chemie",
+    "exchange": "Xetra",
+    "country": "Deutschland",
+    "markets": [
+      "DAX",
+      "EURO STOXX 50"
+    ],
+    "timezone": "Europe/Berlin",
+    "benchmark": null
+  }
+]

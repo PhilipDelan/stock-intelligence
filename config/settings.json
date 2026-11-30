@@ -1,0 +1,12 @@
+{
+  "daily_requests": 32,
+  "daily_tokens": 120000,
+  "run_limit": 2,
+  "reservation_tokens": 7700,
+  "completion_tokens": 1800,
+  "feed_workers": 3,
+  "queue_days": 7,
+  "half_life_hours": 48,
+  "ranking_days": 14,
+  "minimum_sample": 30
+}
