@@ -718,8 +718,7 @@ function stockTable(stocks, allowSorting = true, externalQuotes = false) {
         [
           sortLabel("Wertpapier", "name"),
           "Typ",
-          "Kurs",
-          "Änderung zum Vorkurs",
+          "Kurs / Tagesänderung",
           sortLabel("Wichtigkeit", "importance"),
           sortLabel("Anstiegsscore", "score"),
           sortLabel("Konfidenz", "confidence"),
@@ -739,20 +738,20 @@ function stockTable(stocks, allowSorting = true, externalQuotes = false) {
                   "div",
                   "",
                   fmt(q.last.close, 4) + " " + q.price.currency,
+                  el(
+                    "span",
+                    q.change > 0
+                      ? "ticker pos"
+                      : q.change < 0
+                        ? "ticker neg"
+                        : "ticker",
+                    pct(q.percent),
+                  ),
                   el("span", "ticker", q.label),
                 )
               : externalQuotes && quoteListing(s)
                 ? quoteWidget(s, theme)
                 : a("Kurs ansehen", stockHref(s.symbol), "text-link"),
-            el(
-              "span",
-              q.change > 0 ? "pos" : q.change < 0 ? "neg" : "",
-              q.last
-                ? pct(q.percent)
-                : externalQuotes && quoteListing(s)
-                  ? "Im Kurswidget"
-                  : "In der Detailansicht",
-            ),
             fmt(r?.importance),
             fmt(r?.score),
             fmt(r?.confidence),
@@ -764,7 +763,7 @@ function stockTable(stocks, allowSorting = true, externalQuotes = false) {
         }),
         "Unternehmen mit letzten Kursen und KI-Einschätzungen",
       ),
-    "Aktien",
+    "Wertpapiere",
   );
 }
 function stockView() {

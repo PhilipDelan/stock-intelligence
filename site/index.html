@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#101822" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-src https://www.tradingview-widget.com; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; script-src 'self' https://widgets.tradingview-widget.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://s3-symbol-logo.tradingview.com https://static.tradingview.com; connect-src 'self' https://widgets.tradingview-widget.com https://widget-sheriff.tradingview-widget.com https://widgetdata.tradingview.com wss://widgetdata.tradingview.com; font-src 'self'; frame-src https://www.tradingview-widget.com https://widgets.tradingview-widget.com; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <meta
       name="description"
@@ -19,7 +19,7 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2370e2bd'/%3E%3Cpath d='M7 22v-6m8 6V11m8 11V6' stroke='%23101921' stroke-width='4'/%3E%3C/svg%3E"
     />
     <link rel="stylesheet" href="css/style.css" />
-    <script type="module" src="js/app.js?v=20261130-charts"></script>
+    <script type="module" src="js/app.js?v=20261130-compact"></script>
   </head>
   <body>
     <a class="skip" href="#main">Zum Inhalt</a>

@@ -158,19 +158,10 @@ test("Nachrichten mit ungültigen Zeiten und unbekannten Aktien werden abgefange
 });
 
 test("Kurswidgets prüfen die ISIN und kennzeichnen alternative Handelsplätze", async () => {
-  const { quoteListing, quoteUrl } = await import("../site/js/quotes.js");
+  const { quoteListing } = await import("../site/js/quotes.js");
   assert.equal(quoteListing({ isin: "US0378331005" })[0], "NASDAQ:AAPL");
   assert.match(quoteListing({ isin: "KYG017191142" })[1], /gettex.*EUR/);
   assert.equal(quoteListing({ isin: "UNBEKANNT", symbol: "AAPL" }), null);
-  const address = new URL(quoteUrl({ isin: "US0378331005" }, "light"));
-  assert.equal(address.origin, "https://www.tradingview-widget.com");
-  const settings = JSON.parse(decodeURIComponent(address.hash.slice(1)));
-  assert.equal(settings.symbol, "NASDAQ:AAPL");
-  assert.equal(settings.colorTheme, "light");
-  assert.equal(
-    Object.keys(settings).some((k) => /watch|key|token/i.test(k)),
-    false,
-  );
 });
 
 test("Chartadressen ermöglichen Suche und Intradaydaten ohne fremde Anweisungen", async () => {

@@ -1095,16 +1095,39 @@ footer span {
   }
 }
 
+/* Official widget tokens keep provider branding while matching the table. */
 .quote-widget {
-  width: 310px;
+  width: 282px;
+  min-width: 282px;
   max-width: 100%;
-  min-width: 260px;
 }
-.quote-frame {
-  width: 100%;
-  height: 106px;
-  border: 0;
+.compact-ticker {
   display: block;
+  width: 100%;
+  height: 72px;
+  --tv-widget-background-color: transparent;
+  --tv-widget-text-color: var(--text);
+  --tv-widget-price-text-color: var(--text);
+  --tv-widget-font-family: inherit;
+  --tv-widget-positive-color: var(--accent);
+  --tv-widget-negative-color: var(--red);
+}
+.compact-ticker:not(:defined)::before {
+  content: "Kurs wird geladen …";
+  display: block;
+  padding: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.quote-load-error .compact-ticker:not(:defined)::before {
+  content: "Kurs beim Anbieter ansehen";
+}
+.quote-venue {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-decoration: none;
 }
 .quote-caption {
   font-size: 0.8125rem;
@@ -1137,4 +1160,13 @@ footer span {
   .market-chart {
     height: 480px;
   }
+}
+
+.table-scroll .quote-venue {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.table-scroll td {
+  font-variant-numeric: tabular-nums;
 }

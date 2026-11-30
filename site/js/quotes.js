@@ -43,49 +43,40 @@ export function quoteListing(stock) {
   return Object.hasOwn(listings, stock.isin) ? listings[stock.isin] : null;
 }
 
-export function quoteUrl(stock, theme) {
-  const listing = quoteListing(stock);
-  if (!listing) return null;
-  // This is the iframe URL emitted by TradingView's official single-quote embed.
-  const address = new URL(
-    "https://www.tradingview-widget.com/embed-widget/single-quote/",
-  );
-  address.searchParams.set("locale", "de");
-  address.hash = encodeURIComponent(
-    JSON.stringify({
-      symbol: listing[0],
-      width: "100%",
-      height: 101,
-      colorTheme: theme === "light" ? "light" : "dark",
-      isTransparent: false,
-    }),
-  );
-  return address.href;
+function loadQuoteComponent() {
+  if (document.getElementById("quote-component-loader")) return;
+  const loader = document.createElement("script");
+  loader.id = "quote-component-loader";
+  loader.type = "module";
+  loader.src = "https://widgets.tradingview-widget.com/w/en/tv-tickers.js";
+  loader.addEventListener("error", () => {
+    document.documentElement.classList.add("quote-load-error");
+  });
+  document.head.append(loader);
 }
 
 export function quoteWidget(stock, theme) {
   const listing = quoteListing(stock);
   if (!listing)
     return el("span", "meta", "Keine externe Kursanzeige zugeordnet");
-  const frame = el("iframe", "quote-frame");
-  frame.src = quoteUrl(stock, theme);
-  frame.title = stock.name + " · Kurs und Tagesänderung · TradingView";
-  frame.loading = "lazy";
-  frame.referrerPolicy = "no-referrer";
-  frame.setAttribute(
-    "sandbox",
-    "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox",
-  );
+  loadQuoteComponent();
+  const ticker = el("tv-tickers", "compact-ticker");
+  ticker.setAttribute("symbols", listing[0]);
+  ticker.setAttribute("theme", theme === "light" ? "light" : "dark");
+  ticker.setAttribute("direction", "vertical");
+  ticker.setAttribute("item-size", "compact");
+  ticker.setAttribute("hide-chart", "");
+  ticker.setAttribute("hide-logo", "");
+  ticker.setAttribute("transparent", "");
+  ticker.setAttribute("aria-label", stock.name + " · Kurs und Tagesänderung");
   const source = external(
-    "TradingView",
+    listing[1].replace("Alternative Notierung · ", "") +
+      (listing[1].startsWith("Alternative") ? " · alternativ" : ""),
     "https://www.tradingview.com/symbols/" + listing[0].replace(":", "-") + "/",
   );
-  return el(
-    "div",
-    "quote-widget",
-    frame,
-    el("div", "quote-caption", listing[1], " · von ", source),
-  );
+  source.classList.add("quote-venue");
+  source.title = "Handelsplatz, Währung und Datenstand bei TradingView";
+  return el("div", "quote-widget", ticker, source);
 }
 
 const intradayIsins = new Set([
