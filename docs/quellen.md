@@ -91,3 +91,20 @@ Für die fünf konfigurierten deutschen Aktien und sechs Xetra-ETFs wurden gette
 ## Kompakte Tabellenkurse
 
 Die Kursdarstellung verwendet jetzt das offizielle `tv-tickers`-Web-Component mit kompaktem Layout, ausgeblendetem Chart und Logo sowie den dokumentierten Farb- und Schrifttokens. Kurs und Tagesänderung stehen in einer gemeinsamen Spalte. Handelsplatzangaben und Anbieterkennzeichnung bleiben erhalten. Ein festes Modul wird einmal je Seite geladen. Seine dokumentierten Datenverbindungen und die für die Komponente benötigten Inline-Stile sind in der Content Security Policy freigegeben. Die Skriptfreigabe bleibt auf die eigene Seite und die explizite TradingView-Widgetdomain begrenzt. Dark und Light Mode wurden mit echten Kurswerten in Chrome visuell geprüft. [Tickers-Komponente](https://www.tradingview.com/widget-docs/widgets/tickers/tickers/) · [Dokumentierte Gestaltung](https://www.tradingview.com/widget-docs/tutorials/web-components/styling-and-themes/)
+
+## Zusätzliche laufende Wirtschaftsquellen
+
+Am 1. Dezember 2026 wurden vier weitere amtliche RSS-Feeds ergänzt. Alle vier lieferten beim HTTPS-Abruf gültiges XML. Die Nutzung umfasst Überschriften und Originalverweise mit Quellenangabe sowie davon getrennte eigene KI-Einschätzungen. Es werden keine Interview-, Reden- oder Artikelvolltexte veröffentlicht.
+
+| Quelle | Feed | Beobachteter Stand |
+| --- | --- | --- |
+| Europäische Zentralbank, Presse | `https://www.ecb.europa.eu/rss/press.html` | 15 Einträge; jüngster Eintrag vom 1. Dezember 2026. |
+| Europäische Zentralbank, Statistik | `https://www.ecb.europa.eu/rss/statpress.html` | 15 Einträge; jüngste Einträge vom 26. November 2026. |
+| Federal Reserve, Reden | `https://www.federalreserve.gov/feeds/speeches.xml` | 15 Einträge; jüngster Eintrag vom 25. November 2026. |
+| U.S. Bureau of Economic Analysis | `https://apps.bea.gov/rss/rss.xml` | 50 Einträge; jüngste Veröffentlichungen vom 25. November 2026. |
+
+Die EZB erlaubt die freie Nutzung ihrer Informationen unter Quellenangabe, korrekter Wiedergabe und Kennzeichnung eigener Änderungen. Für namentlich verfasste Publikationen gelten zusätzliche Einschränkungen; deren Volltexte werden hier nicht übernommen. Die Feedliste wird von der EZB selbst veröffentlicht. [EZB-Nutzungshinweise](https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html) · [EZB-RSS-Angebot](https://www.ecb.europa.eu/home/html/rss.en.html)
+
+Für die zusätzlichen Fed-Metadaten gelten dieselben amtlichen Nutzungshinweise wie für den bestehenden Pressefeed. Die BEA bezeichnet ihre eigenen Informationen grundsätzlich als gemeinfrei und bittet um Quellenangabe. Abweichend gekennzeichnete Drittinhalte sind davon ausgenommen. [Fed-Feeds](https://www.federalreserve.gov/feeds/feeds.htm) · [Fed-Copyright](https://www.federalreserve.gov/disclaimer.htm) · [BEA-Copyright](https://www.bea.gov/help/faq/147) · [BEA-Feedangebot](https://www.bea.gov/resources/for-developers)
+
+Die Titelprüfung erfasst nun auch ausdrückliche Hinweise auf BIP/GDP, Verbraucherpreise, Arbeitslosigkeit, Geldpolitik, monetäre Entwicklungen und Bankenaufsicht. Bankfachinterviews liefern lediglich mögliche Bankenzuordnungen. Die KI muss den wirtschaftlichen Bezug weiterhin selbst prüfen und darf ihn verwerfen. Ein neu abgerufener alter Titel wird dadurch nicht zu einer aktuellen Meldung: Die bestehende Grenze von sieben Tagen für neue Analysen bleibt bestehen.

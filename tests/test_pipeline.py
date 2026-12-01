@@ -180,6 +180,25 @@ class PipelineTests(unittest.TestCase):
             matcher.screen("Federal Reserve fines an unnamed private firm"), {}
         )
 
+    def test_macro_titles_and_banking_interviews_without_body(self):
+        matcher = Matcher(self.stocks)
+        for title in [
+            "GDP, Second Estimate and Corporate Profits, 3rd Quarter 2026",
+            "Personal Income and Outlays, October 2026",
+            "Monetary developments in the euro area: October 2026",
+            "Hearing of the Committee on Economic and Monetary Affairs",
+        ]:
+            with self.subTest(title=title):
+                symbols = matcher.screen(title)
+                self.assertIn("EUNL", symbols)
+                self.assertNotIn("AAPL", symbols)
+        for title in [
+            "Piero Cipollone: Interview with The Banker",
+            "Modernizing Banking Supervision: A Shared Agenda for the Americas",
+        ]:
+            self.assertEqual(set(matcher.screen(title)), {"JPM", "HSBA"})
+        self.assertEqual(matcher.screen("Local football match score"), {})
+
     def test_extended_assessment_validation_and_legacy(self):
         legacy = analysis()
         legacy.pop("assessment")

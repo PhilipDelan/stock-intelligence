@@ -215,3 +215,9 @@ Jede konfigurierte Detailseite enthält einen großen interaktiven Chart mit aut
 Die Webseite prüft jede Minute sowie beim erneuten Aktivieren des Tabs auf ein neues `data/dashboard.json`. Unveränderte Daten bauen die Ansicht nicht neu auf. Gleichzeitige Prüfungen teilen einen laufenden Abruf; nach 15 Sekunden wird eine hängende Anfrage abgebrochen. Bei einem Netzwerk-, HTTP- oder Validierungsfehler bleibt der letzte gültige Datenstand sichtbar. Eine spätere erfolgreiche Prüfung entfernt den Fehlerhinweis. Unter Datenstatus ist auch ein manueller Abruf möglich.
 
 Seitenleiste und Datenstatus bewerten das Alter des letzten Quellenabrufs zur aktuellen Browserzeit. Nach mehr als einer Stunde zeigen beide „Datenstand veraltet“, auch wenn im gespeicherten Snapshot noch „Aktuell“ steht. Der letzte Quellenabruf und die letzte KI-Analyse werden getrennt angezeigt. Dieses Nachladen startet keine Groq-Anfrage und keinen GitHub-Workflow. Der geplante Serverlauf bleibt von GitHub Actions abhängig.
+
+## Unabhängiger 15-Minuten-Zeitgeber
+
+Ein unabhängiger Auslöser ist in `ops/scheduler/` vorbereitet. Er startet denselben GitHub-Workflow über die offizielle API. Die GitHub-Zeitplanung bleibt als Rückfallebene bestehen. Die Cloudflare-Variante überspringt frische Abrufe und bereits laufende oder wartende Produktionsläufe. Die cron-job.org-Vorlage ist ausdrücklich deaktiviert und enthält nur einen Platzhalter statt eines Tokens.
+
+**Vorbereitet bedeutet noch nicht aktiviert:** Für den externen Betrieb ist ein Konto beim gewählten Zeitgeber und eine auf dieses Repository beschränkte GitHub-Actions-Berechtigung erforderlich. Es wurden kein externer Dienst eingerichtet und keine Zugangsdaten an einen solchen Dienst übertragen. Einrichtung und Grenzen stehen in [ops/scheduler/README.md](ops/scheduler/README.md).

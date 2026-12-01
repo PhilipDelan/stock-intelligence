@@ -23,7 +23,9 @@ RULES = [
     (
         r"(?:interest rates?|rates? (?:cut|hike)|(?:fed|ecb|ezb|central bank|federal reserve)"
         r".{0,70}(?:rates?|zins|monetary policy)|fomc|bank rate|"
-        r"inflation|recession|rezession|leitzins|zinssenk|zinserhöh)",
+        r"monetary policy|monetary affairs|monetary developments|geldpolitik|"
+        r"gross domestic product|\bgdp\b|consumer prices?|personal income and outlays|"
+        r"unemployment|arbeitslos|inflation|recession|rezession|leitzins|zinssenk|zinserhöh)",
         {"Banken", "ETF"},
         "Geldpolitik / Gesamtmarkt",
     ),
@@ -39,7 +41,8 @@ RULES = [
         "Energiepreise",
     ),
     (
-        r"(?:banking crisis|bank capital|bank regulation|bankenkrise|bankenregulier)",
+        r"(?:banking crisis|bank capital|bank regulation|banking supervision|"
+        r"\bthe (?:asian )?banker\b|bankenaufsicht|bankenkrise|bankenregulier)",
         {"Banken"},
         "Bankenbranche",
     ),

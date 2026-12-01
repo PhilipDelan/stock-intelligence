@@ -34,5 +34,29 @@
     "url": "https://www.nasa.gov/news-release/feed/",
     "language": "en",
     "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  {
+    "name": "European Central Bank – Presse",
+    "url": "https://www.ecb.europa.eu/rss/press.html",
+    "language": "en",
+    "terms": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html"
+  },
+  {
+    "name": "European Central Bank – Statistik",
+    "url": "https://www.ecb.europa.eu/rss/statpress.html",
+    "language": "en",
+    "terms": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html"
+  },
+  {
+    "name": "Federal Reserve – Reden",
+    "url": "https://www.federalreserve.gov/feeds/speeches.xml",
+    "language": "en",
+    "terms": "https://www.federalreserve.gov/disclaimer.htm"
+  },
+  {
+    "name": "U.S. Bureau of Economic Analysis",
+    "url": "https://apps.bea.gov/rss/rss.xml",
+    "language": "en",
+    "terms": "https://www.bea.gov/help/faq/147"
   }
 ]

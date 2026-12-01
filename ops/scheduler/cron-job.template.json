@@ -1,0 +1,27 @@
+{
+  "job": {
+    "title": "Stock Intelligence – 15 Minuten",
+    "enabled": false,
+    "url": "https://api.github.com/repos/PhilipDelan/stock-intelligence/actions/workflows/analysis.yml/dispatches",
+    "requestMethod": 1,
+    "saveResponses": false,
+    "schedule": {
+      "timezone": "UTC",
+      "expiresAt": 0,
+      "hours": [-1],
+      "mdays": [-1],
+      "minutes": [7, 22, 37, 52],
+      "months": [-1],
+      "wdays": [-1]
+    },
+    "extendedData": {
+      "headers": {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2026-03-10",
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ENTER_TOKEN_IN_PROVIDER_SECRET_SETTINGS"
+      },
+      "body": "{\"ref\":\"main\"}"
+    }
+  }
+}
