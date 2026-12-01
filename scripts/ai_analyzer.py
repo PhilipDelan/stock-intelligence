@@ -193,6 +193,25 @@ class ApiError(Exception):
 
 
 def payload(article, stock, settings, context):
+    schema = {
+        **SCHEMA,
+        "properties": {
+            **SCHEMA["properties"],
+            "symbol": {"type": "string", "enum": [stock["symbol"]]},
+        },
+    }
+    if context.get("unsichere_neupruefung"):
+        # A failed forecast must not be repaired by inventing compatible numbers.
+        # Ask afresh with unknown movement probabilities and a cautious action.
+        assessment = {**ASSESSMENT, "properties": {**ASSESSMENT["properties"]}}
+        assessment["properties"]["probabilities"] = obj(
+            {
+                **ASSESSMENT["properties"]["probabilities"]["properties"],
+                **dict.fromkeys(("rise", "flat", "fall"), {"type": "null"}),
+            }
+        )
+        assessment["properties"]["action"] = {"type": "string", "enum": ["Abwarten"]}
+        schema["properties"]["assessment"] = assessment
     metadata = {
         "unternehmen": stock["name"],
         "symbol": stock["symbol"],
@@ -220,7 +239,7 @@ def payload(article, stock, settings, context):
         ],
         "response_format": {
             "type": "json_schema",
-            "json_schema": {"name": "aktienanalyse", "strict": True, "schema": SCHEMA},
+            "json_schema": {"name": "aktienanalyse", "strict": True, "schema": schema},
         },
     }
     # Optional background must never crowd out the headline or the response budget.
@@ -265,7 +284,15 @@ def analyze(key, body, symbol, transport=None):
     choice = result["choices"][0]
     if choice["finish_reason"] != "stop":
         raise ValueError("Unvollständige Modellantwort")
-    analysis = check_analysis(strict_json(choice["message"]["content"]), symbol)
+    data = strict_json(choice["message"]["content"])
+    requested_schema = (
+        strict_json(body)
+        .get("response_format", {})
+        .get("json_schema", {})
+        .get("schema", SCHEMA)
+    )
+    validate(data, requested_schema)
+    analysis = check_analysis(data, symbol)
     usage = result["usage"]["total_tokens"]
     if type(usage) is not int or usage < 1:
         raise ValueError("Ungültige Tokenangabe")

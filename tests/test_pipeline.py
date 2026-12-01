@@ -256,6 +256,41 @@ class PipelineTests(unittest.TestCase):
             self.assertIn("assessment.probabilities.rise", code)
             self.assertNotIn("private model response", code)
 
+    def test_retry_requests_unknown_probabilities_instead_of_invented_repairs(self):
+        body = ai.payload(
+            article(), self.stocks[0], self.settings, {"unsichere_neupruefung": True}
+        )
+        schema = strict_json(body)["response_format"]["json_schema"]["schema"]
+        self.assertEqual(schema["properties"]["symbol"]["enum"], ["AAPL"])
+        self.assertNotIn("enum", ai.SCHEMA["properties"]["symbol"])
+        fields = schema["properties"]["assessment"]["properties"]
+        self.assertEqual(fields["action"]["enum"], ["Abwarten"])
+        self.assertEqual(
+            fields["probabilities"]["properties"]["rise"], {"type": "null"}
+        )
+        self.assertEqual(
+            ai.SCHEMA["properties"]["assessment"]["properties"]["action"]["enum"],
+            ["Kauf prüfen", "Verkauf prüfen", "Abwarten"],
+        )
+        result = {
+            "choices": [
+                {
+                    "finish_reason": "stop",
+                    "message": {"content": json.dumps(analysis())},
+                }
+            ],
+            "usage": {"total_tokens": 1000},
+        }
+        with self.assertRaises(ValidationError):
+            ai.analyze(
+                "test",
+                body,
+                "AAPL",
+                transport=lambda *args, **kwargs: io.BytesIO(
+                    json.dumps(result).encode()
+                ),
+            )
+
     def test_rejected_candidate_never_creates_signal_or_requeues(self):
         result = analysis()
         result.update(score=50, direction="neutral")

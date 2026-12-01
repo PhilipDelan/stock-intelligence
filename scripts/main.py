@@ -122,6 +122,8 @@ def process(
             continue
         article, stock = articles[article_id], universe[symbol]
         context = context_for(state, symbol, article, prices, now)
+        if state["failures"].get(identifier, 0):
+            context["unsichere_neupruefung"] = True
         body = ai.payload(article, stock, settings, context)
         if len(body) + settings["completion_tokens"] + 256 > reserved:
             note = "Anfrage überschreitet das konservative Tokenbudget."
