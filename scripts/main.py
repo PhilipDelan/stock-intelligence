@@ -166,9 +166,11 @@ def process(
             LOG.warning("Groq HTTP %s", e.status)
             note = f"Groq HTTP {e.status}. Weitere Anfragen pausieren."
             break
-        except (ValueError, IndexError, TypeError, KeyError, ValidationError):
+        except (ValueError, IndexError, TypeError, KeyError, ValidationError) as error:
             state["failures"][identifier] = state["failures"].get(identifier, 0) + 1
-            LOG.warning("Ungültige Modellantwort für %s", symbol)
+            LOG.warning(
+                "Ungültige Modellantwort für %s (%s)", symbol, ai.failure_code(error)
+            )
             note = "Ungültige Modellantwort verworfen."
     unused = len(ticket["jobs"]) - attempted
     usage["requests"] -= unused

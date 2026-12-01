@@ -4,7 +4,7 @@ import json
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from jsonschema import validate
+from jsonschema import ValidationError, validate
 
 from .common import array, integer, obj, strict_json
 
@@ -154,6 +154,30 @@ def check_assessment(data):
         or data["potential_pct"] is not None
     ):
         raise ValueError("Prognose für eine unbetroffene Aktie")
+
+
+def failure_code(error):
+    """Return a bounded diagnostic without logging model output or credentials."""
+    if isinstance(error, ValidationError):
+        import re
+
+        path = ".".join(str(p) for p in error.absolute_path)
+        path = re.sub(r"[^a-zA-Z0-9._]", "?", path)[:80]
+        return f"schema_{error.validator}:{path}"
+    return {
+        "Unvollständige Modellantwort": "completion_limit",
+        "Ungültige Kurzbegründung": "short_reason",
+        "Kurzbegründung länger als zwei Sätze": "sentence_limit",
+        "Ungültige Richtungswahrscheinlichkeiten": "probability_distribution",
+        "Widersprüchliche Richtungswahrscheinlichkeit": "direction_probability",
+        "Widersprüchliche Handlungseinschätzung": "action_direction",
+        "Handlung ohne nachvollziehbaren Bezug": "action_without_impact",
+        "Prognose für eine unbetroffene Aktie": "prediction_without_impact",
+        "Widersprüchliche Symbol- oder Richtungsangabe": "symbol_or_direction",
+        "Ungültiges Textfeld": "text_field",
+        "Ungültiges Kurspotenzial": "potential",
+        "Antwort zu groß": "response_size",
+    }.get(str(error), type(error).__name__)
 
 
 class NoRedirect(HTTPRedirectHandler):

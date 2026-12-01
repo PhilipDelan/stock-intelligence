@@ -239,6 +239,23 @@ class PipelineTests(unittest.TestCase):
         )
         ai.check_analysis(unknown, "AAPL")
 
+    def test_analysis_failure_diagnostics_never_include_external_values(self):
+        self.assertEqual(
+            ai.failure_code(ValueError("Unvollständige Modellantwort")),
+            "completion_limit",
+        )
+        self.assertEqual(
+            ai.failure_code(ValueError("private model response")), "ValueError"
+        )
+        bad = analysis()
+        bad["assessment"]["probabilities"]["rise"] = "private model response"
+        try:
+            ai.check_analysis(bad, "AAPL")
+        except ValidationError as error:
+            code = ai.failure_code(error)
+            self.assertIn("assessment.probabilities.rise", code)
+            self.assertNotIn("private model response", code)
+
     def test_rejected_candidate_never_creates_signal_or_requeues(self):
         result = analysis()
         result.update(score=50, direction="neutral")
