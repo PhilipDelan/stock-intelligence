@@ -23,6 +23,7 @@ import {
   stamp,
 } from "./dom.js";
 import { priceChart, worldMap } from "./charts.js";
+import { createSnapshotRefresh, snapshotStatus } from "./refresh.js";
 import {
   cleanFilters,
   compareRank,
@@ -85,6 +86,8 @@ let state,
   stockNews,
   stockPredictions,
   loadError = "";
+let needsRender = false,
+  lastRenderedStatus = "";
 let page = 0,
   rankSort = "score",
   stockSort = "name",
@@ -1645,6 +1648,10 @@ function settings() {
 function statusView() {
   const s = state.status,
     markets = distinct(availableStocks().flatMap((v) => v.markets));
+  const latestAnalysis = state.predictions.reduce(
+    (latest, p) => (p.created_at > latest ? p.created_at : latest),
+    "",
+  );
   return [
     heading("Datenstatus", "Workflow, Quellenabdeckung und API-Verbrauch."),
     el(
@@ -1655,18 +1662,47 @@ function statusView() {
         "grid-2",
         panel(
           "Analyseworkflow",
-          s.state,
-          null,
+          stateLabel(),
+          button("Daten neu laden", load),
           kv([
             ["Letzter Lauf", stamp(s.updated_at)],
+            [
+              "Letzte KI-Analyse",
+              latestAnalysis ? stamp(latestAnalysis) : "Noch keine Analyse",
+            ],
             ["Intervall", "15 Minuten · geplanter Workflow"],
             ["Warteschlange", fmt(s.queue, 0)],
+            [
+              "Offene KI-Auswertungen",
+              s.queue
+                ? "Meldungen warten auf das verfügbare Kontingent"
+                : "Keine offenen geeigneten Meldungen",
+            ],
             ["Zur Prüfung", fmt(s.quarantined ?? 0, 0)],
             [
               "Von KI verworfene Zuordnungen",
               fmt(s.rejected_assignments ?? 0, 0),
             ],
           ]),
+          stateLabel() === "Datenstand veraltet"
+            ? el(
+                "p",
+                "note",
+                "Der letzte Quellenabruf liegt mehr als eine Stunde zurück. Der geplante GitHub-Lauf ist überfällig; die angezeigten Daten stammen weiterhin vom letzten erfolgreichen Abruf.",
+              )
+            : null,
+          loadError
+            ? el(
+                "p",
+                "note",
+                loadError + " Der zuletzt geladene Datenstand bleibt sichtbar.",
+              )
+            : null,
+          el(
+            "p",
+            "note",
+            "Diese Seite prüft jede Minute und beim Zurückkehren in den Tab auf neu veröffentlichte Daten. Der Quellenabruf und die KI-Auswertung laufen getrennt auf GitHub. Eine leere Warteschlange löst keine KI-Anfrage aus.",
+          ),
           s.note ? el("p", "note", s.note) : null,
         ),
         panel(
@@ -1778,12 +1814,7 @@ function groupRecords(rows, keys) {
 }
 function stateLabel() {
   if (!state) return "Daten ausstehend";
-  if (
-    state.status.updated_at &&
-    Date.now() - Date.parse(state.status.updated_at) > 60 * 60 * 1000
-  )
-    return "Datenstand veraltet";
-  return state.status.state;
+  return snapshotStatus(state.status, Date.now(), loadError);
 }
 const renderViews = {
   dashboard,
@@ -1816,6 +1847,7 @@ function render() {
     el("b", "", label),
   );
   const status = stateLabel();
+  lastRenderedStatus = status;
   const statusLink = a("Datenstatus", "#datenstatus", "text-link");
   byId("side-status").replaceChildren(
     el(
@@ -1827,7 +1859,7 @@ function render() {
     statusLink,
   );
   let content;
-  if (loadError)
+  if (loadError && !state)
     content = [
       heading(
         "Daten nicht verfügbar",
@@ -1850,16 +1882,9 @@ function render() {
   byId("main").replaceChildren(...content);
   document.dispatchEvent(new Event("si-render"));
 }
-async function load() {
-  loadError = "";
-  render();
-  try {
-    const response = await fetch("data/dashboard.json", {
-      cache: "no-cache",
-      credentials: "omit",
-    });
-    if (!response.ok) throw Error("HTTP " + response.status);
-    const data = validateSnapshot(await response.json());
+const load = createSnapshotRefresh({
+  validate: validateSnapshot,
+  onData(data) {
     stockMap = new Map(data.stocks.map((s) => [s.symbol, s]));
     rankMap = new Map(data.rankings.map((r) => [r.symbol, r]));
     newsAnalyses = groupRecords(data.predictions, (p) => [p.news_id]);
@@ -1874,13 +1899,17 @@ async function load() {
       (p) => [p.symbol],
     );
     state = data;
-  } catch {
-    state = null;
-    loadError =
-      "Prüfe die Netzwerkverbindung und die veröffentlichte Datei data/dashboard.json.";
-  }
-  render();
-}
+    needsRender = true;
+  },
+  onError(error) {
+    if (error !== loadError) needsRender = true;
+    loadError = error;
+  },
+  onSettled() {
+    if (needsRender || stateLabel() !== lastRenderedStatus) render();
+    needsRender = false;
+  },
+});
 function closeMenu() {
   byId("workspace").classList.remove("menu-open");
   byId("menu").setAttribute("aria-expanded", "false");
@@ -1985,6 +2014,16 @@ function init() {
     scrollTo(0, 0);
   });
   chooseTheme(theme);
+  render();
   load();
+  setInterval(() => {
+    if (!document.hidden) load();
+  }, 60000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) load();
+  });
+  addEventListener("focus", () => {
+    if (!document.hidden) load();
+  });
 }
 init();
